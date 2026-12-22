@@ -11,7 +11,7 @@ export function MobileCtaBar() {
         <a
           href={siteConfig.phoneHref}
           data-cta="call-mobile-bar"
-          className="cta-heartbeat inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-slate-950 px-2.5 text-[13px] font-semibold text-white active:scale-[0.99]"
+          className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-slate-950 px-2.5 text-[13px] font-semibold text-white active:scale-[0.99]"
         >
           <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-cedar-400" />
           <span>Call {siteConfig.phoneDisplay}</span>

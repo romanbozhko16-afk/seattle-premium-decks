@@ -65,14 +65,6 @@ export function Footer() {
                   Verify WA License
                 </a>
               </li>
-              <li>
-                <a
-                  href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/llms.txt`}
-                  className="hover:text-white"
-                >
-                  llms.txt
-                </a>
-              </li>
             </ul>
           </div>
         </div>

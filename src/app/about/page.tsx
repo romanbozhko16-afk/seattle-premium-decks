@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { ABOUT_IMAGE } from "@/data/projects";
 import { getProjectImageSrc, hasProjectImage } from "@/lib/media";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildAboutPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
@@ -23,25 +23,21 @@ export const metadata: Metadata = {
 
 const STANDARDS = [
   {
-    code: "01",
     title: "Waterproofed Ledger Boards",
     detail:
       "Peel-and-stick membrane, metal Z-flashing tucked behind house siding, and code-compliant structural lags or bolts.",
   },
   {
-    code: "02",
     title: "Butyl Joist Tape on Every Frame",
     detail:
       "Joists, beams, and stair stringers are taped to seal screw holes against Seattle rainwater.",
   },
   {
-    code: "03",
     title: "Corrosion-Resistant Hardware",
     detail:
       "Hot-dip galvanized and stainless Simpson Strong-Tie connectors built for damp Pacific Northwest air.",
   },
   {
-    code: "04",
     title: "Clean Lines & Daily Cleanup",
     detail:
       "Tight mitered borders, plumb railing posts, and magnet sweeps every day so your yard stays safe.",
@@ -54,6 +50,7 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd data={buildAboutPageSchema()} />
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", href: "/" },
@@ -61,12 +58,12 @@ export default function AboutPage() {
         ])}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <nav
           aria-label="Breadcrumb"
-          className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
+          className="mb-4 text-xs font-medium text-ink-muted"
         >
-          <ol className="flex items-center gap-2">
+          <ol className="flex items-center gap-1.5">
             <li>
               <Link href="/" className="hover:text-ink">
                 Home
@@ -79,7 +76,7 @@ export default function AboutPage() {
 
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
-            <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.75rem]">
+            <h1 className="font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-[2.75rem]">
               About {siteConfig.ownerName} &amp; {siteConfig.businessName}
             </h1>
             <p className="text-base leading-relaxed text-ink-secondary">
@@ -95,11 +92,11 @@ export default function AboutPage() {
             </p>
 
             <div className="grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
-              <div>
-                <p className="font-mono text-[11px] uppercase text-ink-muted">
-                  WA License
+              <div className="rounded-lg border border-line bg-surface-muted/50 p-4">
+                <p className="text-xs font-semibold text-ink-muted">
+                  WA Contractor License
                 </p>
-                <p className="mt-1 font-mono text-base font-medium text-ink">
+                <p className="mt-1 font-heading text-lg font-bold text-ink">
                   {siteConfig.license.number}
                 </p>
                 <a
@@ -112,11 +109,11 @@ export default function AboutPage() {
                 </a>
               </div>
 
-              <div>
-                <p className="font-mono text-[11px] uppercase text-ink-muted">
+              <div className="rounded-lg border border-line bg-surface-muted/50 p-4">
+                <p className="text-xs font-semibold text-ink-muted">
                   Verified Ratings
                 </p>
-                <p className="mt-1 text-base font-semibold text-ink">
+                <p className="mt-1 font-heading text-base font-bold text-ink">
                   5.0 Google ({siteConfig.ratings.google.count}) &middot; 5.0
                   Thumbtack ({siteConfig.ratings.thumbtack.count})
                 </p>
@@ -135,47 +132,57 @@ export default function AboutPage() {
               hasImage={aboutImgExists}
               label="Seattle, WA"
               aspectClassName="aspect-[4/3]"
+              priority
             />
           </div>
         </div>
       </section>
 
       {/* Build Standards */}
-      <section className="border-t border-line bg-surface py-16">
+      <section className="border-t border-line bg-surface-muted py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-semibold text-ink sm:text-3xl">
+          <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
             How We Frame for Seattle Rain
           </h2>
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STANDARDS.map((item) => (
-              <div key={item.title} className="border-t border-line-strong pt-4">
-                <span className="font-mono text-xs text-cedar-600">
-                  {item.code}
-                </span>
-                <h3 className="mt-2 font-heading text-lg font-semibold text-ink">
+              <div
+                key={item.title}
+                className="rounded-lg border border-line bg-white p-5"
+              >
+                <h3 className="font-heading text-base font-bold text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {item.detail}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center gap-3.5 border-t border-line pt-8">
+          <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href={siteConfig.phoneHref}
+              data-cta="call-about-cta"
               className="cta-heartbeat inline-flex h-11 items-center gap-2 rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
             >
               <PhoneIcon className="h-4 w-4" />
               <span>Call {siteConfig.phoneDisplay}</span>
             </a>
+            <Link
+              href="/contact"
+              data-cta="estimate-about-cta"
+              className="inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-cedar-600 hover:text-cedar-600"
+            >
+              <span>Free Estimate</span>
+            </Link>
             <a
               href={siteConfig.smsHref}
-              className="cta-heartbeat inline-flex h-11 items-center gap-2 rounded-md bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+              data-cta="sms-about-cta"
+              className="inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-cedar-600 hover:text-cedar-600"
             >
-              <MessageIcon className="h-4 w-4 text-cedar-400" />
-              <span>Text a Photo</span>
+              <MessageIcon className="h-4 w-4 text-cedar-600" />
+              <span>Text Us a Photo</span>
             </a>
           </div>
         </div>

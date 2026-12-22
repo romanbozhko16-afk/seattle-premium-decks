@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { ProjectCategory } from "@/data/projects";
 import type { ResolvedProject } from "@/lib/media";
-import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
+import { ProjectLightboxGrid } from "@/components/ProjectLightboxGrid";
 
 type FilterOption = "All" | ProjectCategory;
 
@@ -55,38 +55,15 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
               }`}
             >
               <span>{option}</span>
-              <span className="font-mono text-[11px] opacity-70">({count})</span>
+              <span className="text-xs font-normal opacity-75">({count})</span>
             </button>
           );
         })}
       </div>
 
-      {/* Visual-First Gallery Grid */}
-      <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
-        {visibleProjects.map((project) => (
-          <article key={project.id} className="group flex flex-col">
-            <ProjectPhotoSlot
-              src={project.imageSrc}
-              filename={project.imageFilename}
-              alt={project.imageAlt}
-              hasImage={project.hasImage}
-              label={project.neighborhood}
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-            <div className="mt-4">
-              <h2 className="font-heading text-xl font-semibold text-ink">
-                {project.title}
-              </h2>
-              <p className="mt-1 text-xs font-medium text-cedar-700">
-                {project.neighborhood} &middot; {project.material} &middot;{" "}
-                {project.size}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                {project.scope}
-              </p>
-            </div>
-          </article>
-        ))}
+      {/* Visual-First Gallery Grid with Click-to-Zoom Lightbox */}
+      <div className="mt-10">
+        <ProjectLightboxGrid projects={visibleProjects} variant="detailed" />
       </div>
     </div>
   );

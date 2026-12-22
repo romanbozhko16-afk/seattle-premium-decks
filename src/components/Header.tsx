@@ -53,7 +53,7 @@ export function Header() {
           <a
             href={siteConfig.phoneHref}
             data-cta="call-header"
-            className="cta-heartbeat cta-heartbeat-light inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:text-cedar-600"
+            className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:border-cedar-600/50 hover:text-cedar-600"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-cedar-600" />
             <span>{siteConfig.phoneDisplay}</span>
@@ -136,7 +136,8 @@ export function Header() {
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <a
               href={siteConfig.phoneHref}
-              className="cta-heartbeat inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-slate-950 px-3 text-[13px] font-semibold text-white"
+              data-cta="call-mobile-drawer"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-slate-950 px-3 text-[13px] font-semibold text-white"
             >
               <PhoneIcon className="h-3.5 w-3.5 text-cedar-400" />
               <span>{siteConfig.phoneDisplay}</span>

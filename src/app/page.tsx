@@ -9,7 +9,7 @@ import {
 } from "@/lib/media";
 import { buildFaqSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
-import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
+import { ProjectLightboxGrid } from "@/components/ProjectLightboxGrid";
 import { EstimateForm } from "@/components/EstimateForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ReviewsTicker } from "@/components/ReviewsTicker";
@@ -86,12 +86,12 @@ export default function HomePage() {
             </p>
 
             <h1 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-[3.4rem]">
-              Custom Decks Built for Seattle.
+              Seattle Deck Builder
             </h1>
 
             <p className="max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
-              Western Red Cedar, Trex &amp; TimberTech decks, replacements, and
-              railings built for Pacific Northwest rain.
+              Custom Western Red Cedar, Trex &amp; TimberTech decks, replacements,
+              and railings built for Pacific Northwest rain.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -106,12 +106,16 @@ export default function HomePage() {
               <a
                 href={siteConfig.smsHref}
                 data-cta="sms-hero"
-                className="cta-heartbeat cta-heartbeat-light inline-flex h-12 items-center gap-2 rounded-md bg-white px-6 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-surface-muted"
+                className="inline-flex h-12 items-center gap-2 rounded-md bg-white px-6 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-surface-muted"
               >
                 <MessageIcon className="h-4 w-4 text-cedar-600" />
                 <span>Text Us a Photo</span>
               </a>
             </div>
+
+            <p className="text-xs font-medium text-white/80">
+              Free on-site estimates &middot; Written itemized scope &middot; Seattle SDCI permits
+            </p>
           </div>
         </div>
       </section>
@@ -158,26 +162,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.map((project) => (
-              <article key={project.id} className="group">
-                <ProjectPhotoSlot
-                  src={project.imageSrc}
-                  filename={project.imageFilename}
-                  alt={project.imageAlt}
-                  hasImage={project.hasImage}
-                  label={project.neighborhood}
-                />
-                <h3 className="mt-3 font-heading text-base font-bold text-ink">
-                  {project.title}
-                </h3>
-                <p className="mt-0.5 text-xs text-ink-muted">
-                  {project.neighborhood} &middot; {project.material} &middot;{" "}
-                  {project.size}
-                </p>
-              </article>
-            ))}
-          </div>
+          <ProjectLightboxGrid projects={featuredProjects} variant="compact" />
         </div>
       </section>
 
@@ -199,7 +184,7 @@ export default function HomePage() {
                 <a
                   href={siteConfig.phoneHref}
                   data-cta="call-estimate-block"
-                  className="cta-heartbeat flex items-center justify-between rounded-md bg-slate-950 px-5 py-3.5 text-white transition-colors hover:bg-slate-800"
+                  className="flex items-center justify-between rounded-md bg-slate-950 px-5 py-3.5 text-white transition-colors hover:bg-slate-800"
                 >
                   <span className="font-heading text-lg font-bold">
                     {siteConfig.phoneDisplay}
@@ -209,10 +194,10 @@ export default function HomePage() {
                 <a
                   href={siteConfig.smsHref}
                   data-cta="sms-estimate-block"
-                  className="cta-heartbeat flex items-center justify-between rounded-md bg-cedar-600 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+                  className="flex items-center justify-between rounded-md border border-line-strong bg-white px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-cedar-600 hover:text-cedar-600"
                 >
                   <span>Text Yard Photos</span>
-                  <MessageIcon className="h-4 w-4" />
+                  <MessageIcon className="h-4 w-4 text-cedar-600" />
                 </a>
               </div>
 

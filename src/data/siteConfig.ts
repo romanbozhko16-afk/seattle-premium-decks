@@ -85,7 +85,27 @@ export const siteConfig = {
   },
 
   /**
-   * Update these URLs with the exact verified profile links once live.
+   * Optional GA4 and Google Ads conversion IDs (set via env vars on Vercel/Cloudflare).
+   * Zero client script overhead until configured.
+   */
+  analytics: {
+    gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID || "",
+    googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
+    googleAdsLeadLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "",
+  },
+
+  /**
+   * Direct verified profile URLs emitted in Schema.org sameAs.
+   * Only add direct business profile URLs here (never generic search result URLs):
+   * e.g. Google Business Profile share URL, Thumbtack pro profile, Yelp biz page, Houzz pro page.
+   */
+  verifiedSameAs: [
+    "https://secure.lni.wa.gov/verify/Detail.aspx?UBI=&LIC=SEATTPD749L2",
+    "https://www.subser.com/pros/wa/seattle/seattle-premium-decks-seattle-seattpd749l2",
+  ],
+
+  /**
+   * Outbound directory links for visitors (replace with direct profile URLs when available).
    */
   socialLinks: {
     google:

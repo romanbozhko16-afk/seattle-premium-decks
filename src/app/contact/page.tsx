@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildBreadcrumbSchema, buildContactPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { EstimateForm } from "@/components/EstimateForm";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
@@ -22,36 +22,37 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={buildContactPageSchema()} />
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", href: "/" },
-          { name: "Contact", href: "/contact" },
+          { name: "Free Estimate", href: "/contact" },
         ])}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <nav
           aria-label="Breadcrumb"
-          className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
+          className="mb-4 text-xs font-medium text-ink-muted"
         >
-          <ol className="flex items-center gap-2">
+          <ol className="flex items-center gap-1.5">
             <li>
               <Link href="/" className="hover:text-ink">
                 Home
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li className="text-ink">Contact</li>
+            <li className="text-ink">Free Estimate</li>
           </ol>
         </nav>
 
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.75rem]">
+              <h1 className="font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-[2.75rem]">
                 Free Estimate
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-ink-secondary">
+              <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
                 Text yard photos for the fastest reply, or send your details to
                 schedule a free walkthrough with {siteConfig.ownerName}.
               </p>
@@ -60,9 +61,10 @@ export default function ContactPage() {
             <div className="space-y-3">
               <a
                 href={siteConfig.phoneHref}
-                className="cta-heartbeat flex items-center justify-between rounded-md bg-slate-950 px-5 py-4 text-white transition-colors hover:bg-slate-800"
+                data-cta="call-contact-page"
+                className="flex items-center justify-between rounded-md bg-slate-950 px-5 py-4 text-white transition-colors hover:bg-slate-800"
               >
-                <span className="font-heading text-xl font-semibold">
+                <span className="font-heading text-xl font-bold">
                   {siteConfig.phoneDisplay}
                 </span>
                 <PhoneIcon className="h-4 w-4 text-cedar-400" />
@@ -70,16 +72,17 @@ export default function ContactPage() {
 
               <a
                 href={siteConfig.smsHref}
-                className="cta-heartbeat flex items-center justify-between rounded-md bg-cedar-600 px-5 py-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+                data-cta="sms-contact-page"
+                className="flex items-center justify-between rounded-md border border-line-strong bg-white px-5 py-4 text-sm font-semibold text-ink transition-colors hover:border-cedar-600 hover:text-cedar-600"
               >
                 <span>Text Us a Photo: {siteConfig.phoneDisplay}</span>
-                <MessageIcon className="h-4 w-4" />
+                <MessageIcon className="h-4 w-4 text-cedar-600" />
               </a>
             </div>
 
             <dl className="divide-y divide-line border-y border-line text-sm">
               <div className="flex justify-between gap-4 py-3">
-                <dt className="font-mono text-xs uppercase text-ink-muted">Email</dt>
+                <dt className="text-xs font-semibold text-ink-muted">Email</dt>
                 <dd>
                   <a
                     href={siteConfig.emailHref}
@@ -90,16 +93,16 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div className="flex justify-between gap-4 py-3">
-                <dt className="font-mono text-xs uppercase text-ink-muted">Area</dt>
+                <dt className="text-xs font-semibold text-ink-muted">Area</dt>
                 <dd className="text-ink">{siteConfig.serviceAreaLabel}</dd>
               </div>
               <div className="flex justify-between gap-4 py-3">
-                <dt className="font-mono text-xs uppercase text-ink-muted">Hours</dt>
+                <dt className="text-xs font-semibold text-ink-muted">Hours</dt>
                 <dd className="text-ink">{siteConfig.hours.display}</dd>
               </div>
               <div className="flex justify-between gap-4 py-3">
-                <dt className="font-mono text-xs uppercase text-ink-muted">License</dt>
-                <dd className="font-mono text-ink">
+                <dt className="text-xs font-semibold text-ink-muted">License</dt>
+                <dd className="font-medium text-ink">
                   {siteConfig.license.number} ({siteConfig.license.status})
                 </dd>
               </div>

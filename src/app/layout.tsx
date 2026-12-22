@@ -5,6 +5,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
+import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { buildLocalBusinessSchema, buildWebSiteSchema } from "@/lib/schema";
 
@@ -101,6 +102,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileCtaBar />
+        <Analytics />
       </body>
     </html>
   );

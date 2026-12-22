@@ -2,6 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { siteConfig } from "@/data/siteConfig";
+import { trackLeadConversion } from "@/lib/analytics";
 import {
   CameraIcon,
   CheckCircleIcon,
@@ -118,6 +119,7 @@ export function EstimateForm({
     const endpoint = siteConfig.formConfig.endpoint;
 
     if (!endpoint) {
+      trackLeadConversion(values.projectType);
       setSubmitMode("direct");
       setStatus("submitted");
       return;
@@ -157,6 +159,7 @@ export function EstimateForm({
         throw new Error("Unable to submit your request right now.");
       }
 
+      trackLeadConversion(values.projectType);
       setSubmitMode("endpoint");
       setStatus("submitted");
     } catch {

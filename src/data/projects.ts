@@ -151,7 +151,7 @@ export const projectsData: ProjectItem[] = [
     ],
     imageFilename: "project-7-pvc-madison-park.jpg",
     imageAlt: "Two-tone TimberTech AZEK PVC deck in Madison Park, Seattle",
-    featured: true,
+    featured: false,
   },
   {
     id: "capitol-hill-porch-railings",
