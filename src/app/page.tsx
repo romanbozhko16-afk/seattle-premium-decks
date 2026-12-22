@@ -107,24 +107,24 @@ export default function HomePage() {
               railings built to last in Pacific Northwest rain.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href={siteConfig.phoneHref}
-                className="inline-flex h-12 items-center gap-2 rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cedar-700"
+                className="cta-heartbeat inline-flex h-12 items-center gap-2 rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cedar-700"
               >
                 <PhoneIcon className="h-4 w-4" />
                 <span>Call {siteConfig.phoneDisplay}</span>
               </a>
               <a
                 href={siteConfig.smsHref}
-                className="inline-flex h-12 items-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-surface-muted"
+                className="cta-heartbeat inline-flex h-12 items-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-surface-muted"
               >
                 <MessageIcon className="h-4 w-4 text-cedar-600" />
                 <span>Text Us a Photo</span>
               </a>
               <a
                 href="#free-estimate"
-                className="px-1 text-sm font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
+                className="cta-heartbeat inline-flex h-12 items-center rounded-md border border-white/40 bg-black/30 px-4 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-black/45"
               >
                 Free Quote
               </a>
@@ -271,10 +271,10 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 <a
                   href={siteConfig.phoneHref}
-                  className="flex items-center justify-between rounded-md bg-slate-950 px-5 py-3.5 text-white transition-colors hover:bg-slate-800"
+                  className="cta-heartbeat flex items-center justify-between rounded-md bg-slate-950 px-5 py-3.5 text-white transition-colors hover:bg-slate-800"
                 >
                   <span className="font-heading text-lg font-bold">
                     {siteConfig.phoneDisplay}
@@ -283,7 +283,7 @@ export default function HomePage() {
                 </a>
                 <a
                   href={siteConfig.smsHref}
-                  className="flex items-center justify-between rounded-md bg-cedar-600 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+                  className="cta-heartbeat flex items-center justify-between rounded-md bg-cedar-600 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
                 >
                   <span>Text Yard Photos</span>
                   <MessageIcon className="h-4 w-4" />

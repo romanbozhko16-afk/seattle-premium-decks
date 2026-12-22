@@ -419,14 +419,14 @@ export function EstimateForm({
       )}
 
       <div
-        className={`flex flex-col gap-2.5 pt-1 ${
+        className={`flex flex-col gap-3 pt-1 ${
           compact ? "" : "sm:flex-row sm:items-center"
         }`}
       >
         <button
           type="submit"
           disabled={status === "submitting"}
-          className={`inline-flex h-12 items-center justify-center whitespace-nowrap rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700 disabled:opacity-60 ${
+          className={`cta-heartbeat inline-flex h-12 items-center justify-center whitespace-nowrap rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700 disabled:opacity-60 ${
             compact ? "w-full" : "sm:flex-1"
           }`}
         >
@@ -434,7 +434,7 @@ export function EstimateForm({
         </button>
         <a
           href={siteConfig.phoneHref}
-          className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+          className="cta-heartbeat inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
         >
           <PhoneIcon className="h-4 w-4 text-cedar-600" />
           <span>{siteConfig.phoneDisplay}</span>

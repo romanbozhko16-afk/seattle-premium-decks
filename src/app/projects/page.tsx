@@ -69,17 +69,17 @@ export default function ProjectsPage() {
               Free on-site estimates anywhere in Seattle, WA.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3.5">
             <a
               href={siteConfig.phoneHref}
-              className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+              className="cta-heartbeat inline-flex h-11 items-center gap-2 rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
             >
               <PhoneIcon className="h-4 w-4" />
               <span>Call {siteConfig.phoneDisplay}</span>
             </a>
             <a
               href={siteConfig.smsHref}
-              className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+              className="cta-heartbeat inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
             >
               <MessageIcon className="h-4 w-4 text-cedar-600" />
               <span>Text Us a Photo</span>

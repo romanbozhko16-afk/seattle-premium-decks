@@ -57,10 +57,10 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               <a
                 href={siteConfig.phoneHref}
-                className="flex items-center justify-between rounded-[2px] bg-slate-950 px-5 py-4 text-white transition-colors hover:bg-slate-800"
+                className="cta-heartbeat flex items-center justify-between rounded-md bg-slate-950 px-5 py-4 text-white transition-colors hover:bg-slate-800"
               >
                 <span className="font-heading text-xl font-semibold">
                   {siteConfig.phoneDisplay}
@@ -70,7 +70,7 @@ export default function ContactPage() {
 
               <a
                 href={siteConfig.smsHref}
-                className="flex items-center justify-between rounded-[2px] bg-cedar-600 px-5 py-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+                className="cta-heartbeat flex items-center justify-between rounded-md bg-cedar-600 px-5 py-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
               >
                 <span>Text Us a Photo: {siteConfig.phoneDisplay}</span>
                 <MessageIcon className="h-4 w-4" />

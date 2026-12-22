@@ -49,17 +49,17 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <a
             href={siteConfig.phoneHref}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-cedar-600"
+            className="cta-heartbeat inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:text-cedar-600"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-cedar-600" />
             <span>{siteConfig.phoneDisplay}</span>
           </a>
           <Link
             href="/contact"
-            className="inline-flex h-10 items-center justify-center rounded-md bg-cedar-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+            className="cta-heartbeat inline-flex h-10 items-center justify-center rounded-md bg-cedar-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
           >
             Free Estimate
           </Link>
@@ -69,7 +69,7 @@ export function Header() {
           <a
             href={siteConfig.phoneHref}
             aria-label={`Call ${siteConfig.phoneDisplay}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-cedar-600 px-3 text-xs font-semibold text-white"
+            className="cta-heartbeat inline-flex h-9 items-center gap-1.5 rounded-md bg-cedar-600 px-3 text-xs font-semibold text-white"
           >
             <PhoneIcon className="h-3.5 w-3.5" />
             <span>Call</span>
@@ -130,17 +130,17 @@ export function Header() {
             </Link>
           </nav>
 
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
             <a
               href={siteConfig.phoneHref}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-slate-950 px-3 text-[13px] font-semibold text-white"
+              className="cta-heartbeat inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-slate-950 px-3 text-[13px] font-semibold text-white"
             >
               <PhoneIcon className="h-3.5 w-3.5 text-cedar-400" />
               <span>{siteConfig.phoneDisplay}</span>
             </a>
             <a
               href={siteConfig.smsHref}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-cedar-600 px-3 text-[13px] font-semibold text-white"
+              className="cta-heartbeat inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-cedar-600 px-3 text-[13px] font-semibold text-white"
             >
               <MessageIcon className="h-3.5 w-3.5" />
               <span>Text a Photo</span>
