@@ -63,7 +63,7 @@ export default function ProjectsPage() {
         <div className="mt-16 flex flex-col justify-between gap-6 border-t border-line pt-10 md:flex-row md:items-center">
           <div>
             <h2 className="font-heading text-2xl font-semibold text-ink">
-              Want a quote on a similar build?
+              Free Estimate
             </h2>
             <p className="mt-1 text-sm text-ink-secondary">
               Free on-site estimates anywhere in Seattle, WA.
@@ -77,9 +77,15 @@ export default function ProjectsPage() {
               <PhoneIcon className="h-4 w-4" />
               <span>Call {siteConfig.phoneDisplay}</span>
             </a>
+            <Link
+              href="/contact"
+              className="cta-heartbeat cta-heartbeat-light inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-white px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            >
+              <span>Free Estimate</span>
+            </Link>
             <a
               href={siteConfig.smsHref}
-              className="cta-heartbeat inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+              className="cta-heartbeat cta-heartbeat-light inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
             >
               <MessageIcon className="h-4 w-4 text-cedar-600" />
               <span>Text Us a Photo</span>

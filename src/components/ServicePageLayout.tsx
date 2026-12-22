@@ -175,7 +175,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
             <div className="space-y-8">
               <div className="border border-line-strong bg-surface p-6">
                 <h2 className="font-heading text-2xl font-semibold text-ink">
-                  Free Written Quote
+                  Free Estimate
                 </h2>
                 <p className="mt-1 text-sm text-ink-secondary">
                   Serving Seattle, WA &middot; WA #{siteConfig.license.number}

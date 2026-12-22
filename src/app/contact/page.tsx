@@ -49,7 +49,7 @@ export default function ContactPage() {
           <div className="space-y-6 lg:col-span-5">
             <div>
               <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.75rem]">
-                Free Seattle Deck Estimate
+                Free Estimate
               </h1>
               <p className="mt-3 text-base leading-relaxed text-ink-secondary">
                 Text yard photos for the fastest reply, or send your details to
@@ -107,8 +107,8 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="border border-line-strong bg-surface p-6 sm:p-8">
-              <EstimateForm idPrefix="contact-estimate" />
+            <div className="rounded-lg border border-line bg-surface-muted/50 p-6 sm:p-8">
+              <EstimateForm idPrefix="contact-estimate" minimal />
             </div>
           </div>
         </div>

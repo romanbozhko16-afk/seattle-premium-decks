@@ -79,7 +79,7 @@ export function EstimateForm({
       nextErrors.phone = "Please enter a valid 10-digit phone number.";
     }
     if (!values.neighborhood.trim()) {
-      nextErrors.neighborhood = "Please enter your Seattle neighborhood or ZIP.";
+      nextErrors.neighborhood = "Please enter your address.";
     }
     if (
       !minimal &&
@@ -94,11 +94,11 @@ export function EstimateForm({
 
   function buildSummaryMessage() {
     const lines = [
-      `Deck Estimate Request (${values.projectType})`,
+      `Free Estimate Request (${values.projectType})`,
       `Name: ${values.name.trim()}`,
       `Phone: ${values.phone.trim()}`,
       values.email.trim() ? `Email: ${values.email.trim()}` : null,
-      `Seattle Area / ZIP: ${values.neighborhood.trim()}`,
+      `Address: ${values.neighborhood.trim()}`,
       values.details.trim() ? `Details: ${values.details.trim()}` : null,
       files.length > 0
         ? `Photos: ${files.map((f) => f.name).join(", ")}`
@@ -132,13 +132,13 @@ export function EstimateForm({
       ) {
         formData.append("access_key", siteConfig.formConfig.web3formsAccessKey);
       }
-      formData.append("subject", `Seattle Deck Estimate: ${values.neighborhood.trim()}`);
+      formData.append("subject", `Free Estimate: ${values.neighborhood.trim()}`);
       formData.append("name", values.name.trim());
       formData.append("phone", values.phone.trim());
       if (values.email.trim()) {
         formData.append("email", values.email.trim());
       }
-      formData.append("neighborhood", values.neighborhood.trim());
+      formData.append("address", values.neighborhood.trim());
       formData.append("project_type", values.projectType);
       formData.append("details", values.details.trim());
       files.forEach((file) => {
@@ -291,16 +291,17 @@ export function EstimateForm({
             htmlFor={`${idPrefix}-neighborhood`}
             className="mb-1 block text-xs font-semibold text-ink-secondary"
           >
-            Seattle Area / ZIP <span className="text-cedar-600">*</span>
+            Address <span className="text-cedar-600">*</span>
           </label>
           <input
             id={`${idPrefix}-neighborhood`}
             name="neighborhood"
             type="text"
             required
+            autoComplete="street-address"
             value={values.neighborhood}
             onChange={handleChange}
-            placeholder="Ballard, 98107"
+            placeholder="Your Seattle address"
             aria-invalid={Boolean(errors.neighborhood)}
             aria-describedby={
               errors.neighborhood ? `${idPrefix}-neighborhood-error` : undefined
@@ -452,7 +453,7 @@ export function EstimateForm({
             compact || minimal ? "w-full" : "sm:flex-1"
           }`}
         >
-          {status === "submitting" ? "Sending..." : "Get My Free Estimate"}
+          {status === "submitting" ? "Sending..." : "Free Estimate"}
         </button>
         {!minimal && (
           <a
