@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/siteConfig";
 
+export const dynamic = "force-static";
+
 const LAST_MODIFIED = new Date("2026-12-21T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -27,7 +27,8 @@ export function hasProjectImage(filename: string): boolean {
 }
 
 export function getProjectImageSrc(filename: string): string {
-  return `${PROJECTS_PUBLIC_SUBDIR}/${filename}`;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  return `${basePath}${PROJECTS_PUBLIC_SUBDIR}/${filename}`;
 }
 
 export function getProjectsWithAvailability(): ResolvedProject[] {

@@ -112,7 +112,7 @@ export default function ContactPage() {
                       Quick Photo Estimate
                     </span>
                     <span className="block font-heading text-base font-bold">
-                      Text Us a Photo ({siteConfig.phoneDisplay})
+                      Text Us a Photo: {siteConfig.phoneDisplay}
                     </span>
                   </div>
                 </a>

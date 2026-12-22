@@ -156,7 +156,10 @@ export function Footer() {
             <Link href="/contact" className="hover:text-white">
               Free Estimate
             </Link>
-            <a href="/llms.txt" className="hover:text-white">
+            <a
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/llms.txt`}
+              className="hover:text-white"
+            >
               llms.txt
             </a>
           </div>
