@@ -86,15 +86,15 @@ h3 {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
-    black 24px,
-    black calc(100% - 24px),
+    black 48px,
+    black calc(100% - 48px),
     transparent
   );
   mask-image: linear-gradient(
     to right,
     transparent,
-    black 24px,
-    black calc(100% - 24px),
+    black 48px,
+    black calc(100% - 48px),
     transparent
   );
 }
@@ -102,7 +102,7 @@ h3 {
 .spd-marquee-track {
   display: flex;
   width: max-content;
-  animation: spd-marquee 40s linear infinite;
+  animation: spd-marquee 54s linear infinite;
 }
 
 .spd-marquee-wrap:hover .spd-marquee-track,
