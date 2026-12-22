@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #faf8f5;
-  --surface: #ffffff;
-  --surface-muted: #f2efe9;
-  --ink: #182026;
-  --ink-secondary: #3e4c56;
-  --ink-muted: #596670;
-  --cedar-600: #9a4a20;
-  --cedar-700: #7e3b18;
-  --cedar-400: #c97442;
-  --cedar-50: #fbf3ee;
-  --pine-700: #25523d;
-  --pine-50: #eaf3ee;
-  --slate-950: #151c22;
-  --slate-900: #1e2830;
-  --slate-800: #2b3742;
-  --line: #e2ddd4;
-  --line-strong: #cfc7b9;
+  --canvas: #f5f2eb;
+  --surface: #fcfbf8;
+  --surface-muted: #eae5da;
+  --ink: #161b19;
+  --ink-secondary: #3b4440;
+  --ink-muted: #5c6661;
+  --cedar-600: #8e411c;
+  --cedar-700: #723214;
+  --cedar-400: #d48252;
+  --cedar-50: #f4ebe4;
+  --pine-700: #234c38;
+  --pine-50: #e7efe9;
+  --slate-950: #151c19;
+  --slate-900: #1d2622;
+  --slate-800: #2c3832;
+  --line: #d8d1c4;
+  --line-strong: #b8afa0;
 }
 
 @theme inline {
@@ -38,9 +38,9 @@
   --color-slate-800: var(--slate-800);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -56,8 +56,7 @@ body {
 
 h1,
 h2,
-h3,
-h4 {
+h3 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
 }
@@ -67,7 +66,7 @@ h4 {
   outline-offset: 2px;
 }
 
-/* Safe spacing on mobile for the fixed Call / Text bottom bar */
+/* Safe bottom spacing on mobile for the fixed Call / Text bar */
 @media (max-width: 767px) {
   body {
     padding-bottom: 4.5rem;

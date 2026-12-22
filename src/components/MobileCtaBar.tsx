@@ -10,14 +10,14 @@ export function MobileCtaBar() {
       <div className="mx-auto grid max-w-md grid-cols-2 gap-2">
         <a
           href={siteConfig.phoneHref}
-          className="inline-flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 text-[13px] font-bold text-slate-950 active:scale-[0.99]"
+          className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] bg-surface px-2.5 text-[13px] font-semibold text-ink active:scale-[0.99]"
         >
           <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-cedar-600" />
           <span>Call {siteConfig.phoneDisplay}</span>
         </a>
         <a
           href={siteConfig.smsHref}
-          className="inline-flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-cedar-600 px-2.5 text-[13px] font-bold text-white active:scale-[0.99]"
+          className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-[2px] bg-cedar-600 px-2.5 text-[13px] font-semibold text-white active:scale-[0.99]"
         >
           <MessageIcon className="h-3.5 w-3.5 shrink-0" />
           <span>Text Us a Photo</span>

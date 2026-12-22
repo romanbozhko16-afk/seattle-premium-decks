@@ -32,24 +32,27 @@ export default function ProjectsPage() {
         ])}
       />
 
-      <section className="border-b border-slate-800 bg-slate-950 text-white">
+      <section className="border-b border-line-strong/80 bg-canvas">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <nav aria-label="Breadcrumb" className="mb-5 text-xs text-[#B6C0C8]">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
+          >
             <ol className="flex items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-white">
+                <Link href="/" className="hover:text-ink">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="font-semibold text-white">Projects</li>
+              <li className="text-ink">Projects</li>
             </ol>
           </nav>
 
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.75rem]">
             Seattle Deck Projects &amp; Recent Builds
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#D0D7DD]">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-secondary">
             Filter by composite decks, Western Red Cedar builds, or stair and
             railing upgrades across Seattle neighborhoods.
           </p>
@@ -59,30 +62,30 @@ export default function ProjectsPage() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <ProjectsGallery projects={projects} />
 
-        {/* Bottom CTA Strip */}
-        <div className="mt-14 rounded-xl border border-line bg-surface p-6 shadow-xs sm:p-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        {/* Bottom Architectural CTA Band */}
+        <div className="mt-16 border-t border-line-strong pt-10">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-xl">
-              <h2 className="font-heading text-xl font-bold text-ink sm:text-2xl">
+              <h2 className="font-heading text-2xl font-semibold text-ink sm:text-3xl">
                 Planning a Similar Deck in Seattle?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                 Text a couple of photos of your yard or current deck and let us know
-                which style above matches what you have in mind. We provide free
+                which build above matches what you have in mind. We provide free
                 on-site estimates with written, itemized scopes.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <a
                 href={siteConfig.phoneHref}
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-cedar-600 px-5 text-sm font-bold text-white transition-colors hover:bg-cedar-700"
+                className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
               >
                 <PhoneIcon className="h-4 w-4" />
                 <span>Call {siteConfig.phoneDisplay}</span>
               </a>
               <a
                 href={siteConfig.smsHref}
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-line-strong bg-canvas px-5 text-sm font-bold text-ink transition-colors hover:bg-surface-muted"
+                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
               >
                 <MessageIcon className="h-4 w-4 text-cedar-600" />
                 <span>Text Us a Photo</span>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import type { ProjectCategory } from "@/data/projects";
 import type { ResolvedProject } from "@/lib/media";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
-import { CheckCircleIcon } from "@/components/Icons";
 
 type FilterOption = "All" | ProjectCategory;
 
@@ -29,11 +28,11 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
 
   return (
     <div>
-      {/* Filter Controls */}
+      {/* Architectural Underline Filter Bar */}
       <div
         role="tablist"
         aria-label="Filter projects by type"
-        className="flex flex-wrap items-center gap-2.5"
+        className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line-strong"
       >
         {FILTER_OPTIONS.map((option) => {
           const count =
@@ -49,71 +48,60 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveFilter(option)}
-              className={`inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-sm font-bold transition-colors ${
+              className={`-mb-px inline-flex items-baseline gap-2 border-b-2 pb-3 pt-1 text-sm font-semibold transition-colors ${
                 isSelected
-                  ? "border-slate-950 bg-slate-950 text-white"
-                  : "border-line-strong bg-surface text-ink-secondary hover:border-slate-900 hover:text-ink"
+                  ? "border-cedar-600 text-ink"
+                  : "border-transparent text-ink-muted hover:text-ink"
               }`}
             >
               <span>{option}</span>
-              <span
-                className={`rounded px-1.5 py-0.5 text-xs ${
-                  isSelected
-                    ? "bg-white/15 text-white"
-                    : "bg-surface-muted text-ink-muted"
-                }`}
-              >
-                {count}
-              </span>
+              <span className="font-mono text-[11px] opacity-75">({count})</span>
             </button>
           );
         })}
       </div>
 
-      {/* Project Cards Grid */}
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      {/* Frameless Architectural Project Grid */}
+      <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
         {visibleProjects.map((project) => (
-          <article
-            key={project.id}
-            className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-2xs"
-          >
+          <article key={project.id} className="group flex flex-col">
             <ProjectPhotoSlot
               src={project.imageSrc}
               filename={project.imageFilename}
               alt={project.imageAlt}
               hasImage={project.hasImage}
               label={`${project.neighborhood}, Seattle`}
-              subtitle={`${project.category} · ${project.size}`}
+              subtitle={`${project.category} / ${project.size}`}
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-            <div className="flex flex-1 flex-col p-6">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded bg-cedar-50 px-2.5 py-0.5 text-cedar-700">
-                  {project.category}
+            <div className="mt-4 flex flex-1 flex-col">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
+                <span>{project.neighborhood}, Seattle</span>
+                <span>
+                  {project.category} / {project.size}
                 </span>
-                <span className="rounded bg-surface-muted px-2.5 py-0.5 text-ink-secondary">
-                  {project.neighborhood}, Seattle
-                </span>
-                <span className="text-ink-muted">{project.size}</span>
               </div>
 
-              <h2 className="mt-3 font-heading text-xl font-bold text-ink">
+              <h2 className="mt-2 font-heading text-xl font-semibold text-ink sm:text-2xl">
                 {project.title}
               </h2>
-              <p className="mt-1 text-xs font-semibold text-cedar-700">
+              <p className="mt-1 text-xs font-medium text-cedar-700">
                 {project.material}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
                 {project.scope}
               </p>
 
-              <ul className="mt-4 space-y-2 border-t border-line pt-4">
+              <ul className="mt-4 space-y-1.5 border-t border-line pt-4">
                 {project.details.map((detail) => (
                   <li
                     key={detail}
                     className="flex items-start gap-2.5 text-sm text-ink-secondary"
                   >
-                    <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine-700" />
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 shrink-0 bg-cedar-600"
+                    />
                     <span>{detail}</span>
                   </li>
                 ))}

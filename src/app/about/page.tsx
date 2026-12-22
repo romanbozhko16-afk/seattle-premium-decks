@@ -6,13 +6,7 @@ import { getProjectImageSrc, hasProjectImage } from "@/lib/media";
 import { buildBreadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
-import {
-  CheckCircleIcon,
-  MessageIcon,
-  PhoneIcon,
-  ShieldCheckIcon,
-  StarIcon,
-} from "@/components/Icons";
+import { MessageIcon, PhoneIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "About Konstantin & Build Standards | WA Lic #SEATTPD749L2",
@@ -29,21 +23,25 @@ export const metadata: Metadata = {
 
 const BUILD_STANDARDS = [
   {
+    code: "01",
     title: "Ledger Board & House Waterproofing First",
     detail:
       "Water intrusion behind a ledger board causes the costliest home repairs in Seattle. We install peel-and-stick flashing tape, metal Z-flashing tucked properly behind house siding, and code-compliant structural lags or bolts.",
   },
   {
+    code: "02",
     title: "Butyl Joist Tape on Every Build",
     detail:
       "Rainwater sits on top of horizontal joists and drips down screw threads. Taping joists, beams, and stair stringers seals fasteners and adds years to the substructure underneath cedar or composite decking.",
   },
   {
+    code: "03",
     title: "Corrosion-Resistant Hardware",
     detail:
       "We use hot-dip galvanized or stainless structural connectors, Simpson Strong-Tie joist hangers, and stainless or exterior-rated fasteners built for damp Pacific Northwest air.",
   },
   {
+    code: "04",
     title: "Clean Cuts, Straight Lines & Jobsite Respect",
     detail:
       "Mitered picture-frame corners, aligned board seams, plumb railing posts, and daily sweep-ups so your backyard stays safe for kids and pets while we build.",
@@ -63,25 +61,28 @@ export default function AboutPage() {
         ])}
       />
 
-      {/* Top Banner */}
-      <section className="border-b border-slate-800 bg-slate-950 text-white">
+      {/* Editorial Header */}
+      <section className="border-b border-line-strong/80 bg-canvas">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <nav aria-label="Breadcrumb" className="mb-5 text-xs text-[#B6C0C8]">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
+          >
             <ol className="flex items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-white">
+                <Link href="/" className="hover:text-ink">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="font-semibold text-white">About</li>
+              <li className="text-ink">About</li>
             </ol>
           </nav>
 
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.75rem]">
             About {siteConfig.ownerName} &amp; {siteConfig.businessName}
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#D0D7DD]">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-secondary">
             Locally owned in Seattle, WA. No commissioned salespeople, no surprise
             subcontractors, and no shortcuts hidden beneath your deck boards.
           </p>
@@ -90,9 +91,9 @@ export default function AboutPage() {
 
       {/* Owner Story & Photo */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
+        <div className="grid items-start gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
-            <h2 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+            <h2 className="font-heading text-2xl font-semibold text-ink sm:text-3xl">
               Direct Work With the Builder Who Quotes Your Deck
             </h2>
             <p className="text-base leading-relaxed text-ink-secondary">
@@ -109,16 +110,13 @@ export default function AboutPage() {
               rain, shade, soil conditions, and Seattle SDCI permit standards.
             </p>
 
-            {/* Credentials Box */}
-            <div className="grid gap-4 pt-2 sm:grid-cols-2">
-              <div className="rounded-xl border border-line bg-surface p-5">
-                <div className="flex items-center gap-2 text-pine-700">
-                  <ShieldCheckIcon className="h-5 w-5" />
-                  <h3 className="font-heading text-sm font-bold uppercase tracking-wide text-ink">
-                    WA Contractor License
-                  </h3>
-                </div>
-                <p className="mt-2 font-mono text-lg font-bold text-ink">
+            {/* Credentials Ledger */}
+            <div className="grid gap-6 border-t border-line-strong pt-6 sm:grid-cols-2">
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted">
+                  WA Contractor License
+                </p>
+                <p className="mt-1 font-mono text-lg font-medium text-ink">
                   {siteConfig.license.number}
                 </p>
                 <p className="mt-1 text-xs text-ink-secondary">
@@ -128,97 +126,91 @@ export default function AboutPage() {
                   href={siteConfig.license.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block text-xs font-bold text-cedar-600 underline underline-offset-4 hover:text-cedar-700"
+                  className="mt-2.5 inline-block text-xs font-semibold text-cedar-700 underline decoration-cedar-600/40 underline-offset-4 hover:text-ink"
                 >
                   Verify on WA L&amp;I website
                 </a>
               </div>
 
-              <div className="rounded-xl border border-line bg-surface p-5">
-                <div className="flex items-center gap-2 text-amber-500">
-                  <StarIcon className="h-5 w-5" />
-                  <h3 className="font-heading text-sm font-bold uppercase tracking-wide text-ink">
-                    Verified 5.0 Ratings
-                  </h3>
-                </div>
-                <p className="mt-2 font-heading text-lg font-bold text-ink">
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-muted">
+                  Verified Local Ratings
+                </p>
+                <p className="mt-1 font-heading text-xl font-semibold text-ink">
                   5.0 Stars Across 23 Reviews
                 </p>
                 <p className="mt-1 text-xs text-ink-secondary">
                   5.0 on Google ({siteConfig.ratings.google.count} reviews) &middot;
                   5.0 on Thumbtack ({siteConfig.ratings.thumbtack.count} reviews)
                 </p>
-                <p className="mt-3 text-xs font-medium text-ink-muted">
-                  Repeat clients across Seattle neighborhoods
+                <p className="mt-2.5 text-xs text-ink-muted">
+                  Repeat homeowners across Seattle
                 </p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-line shadow-sm">
-              <ProjectPhotoSlot
-                src={aboutImgSrc}
-                filename={ABOUT_IMAGE.filename}
-                alt={ABOUT_IMAGE.alt}
-                hasImage={aboutImgExists}
-                label="Based in Seattle, WA"
-                subtitle={`Recommended: ${ABOUT_IMAGE.recommendedSize}`}
-                aspectClassName="aspect-[4/3]"
-              />
+            <ProjectPhotoSlot
+              src={aboutImgSrc}
+              filename={ABOUT_IMAGE.filename}
+              alt={ABOUT_IMAGE.alt}
+              hasImage={aboutImgExists}
+              label="Based in Seattle, WA"
+              subtitle={`Recommended: ${ABOUT_IMAGE.recommendedSize}`}
+              aspectClassName="aspect-[4/3]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Craftsmanship Standards (Ruled Architectural Ledger) */}
+      <section className="border-y border-line bg-surface py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-4">
+              <h2 className="font-heading text-2xl font-semibold text-ink sm:text-3xl">
+                Framing &amp; Moisture Standards Built for Seattle
+              </h2>
+              <p className="text-sm leading-relaxed text-ink-secondary">
+                Almost any deck looks clean on day one. The real difference shows up
+                after five Seattle winters. Here is what we refuse to cut corners on.
+              </p>
+            </div>
+
+            <div className="divide-y divide-line border-y border-line-strong lg:col-span-8">
+              {BUILD_STANDARDS.map((item) => (
+                <div
+                  key={item.title}
+                  className="grid gap-2 py-5 sm:grid-cols-12 sm:gap-6"
+                >
+                  <div className="flex items-baseline gap-3 sm:col-span-5">
+                    <span className="font-mono text-[11px] text-cedar-600">
+                      {item.code}
+                    </span>
+                    <h3 className="font-heading text-lg font-semibold text-ink">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-ink-secondary sm:col-span-7">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Craftsmanship Standards */}
-      <section className="border-y border-line bg-surface-muted py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-cedar-600">
-              How We Build
-            </p>
-            <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
-              Framing &amp; Moisture Standards That Last in Seattle
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-              Almost any deck looks decent on day one. The real difference shows up
-              after five Seattle winters. Here is what we refuse to cut corners on.
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {BUILD_STANDARDS.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-line bg-surface p-6 shadow-2xs"
-              >
-                <div className="flex items-start gap-3">
-                  <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-pine-700" />
-                  <div>
-                    <h3 className="font-heading text-base font-bold text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Reviews & CTA */}
+      {/* Direct CTA Band */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-xl border border-line bg-slate-950 p-8 text-white sm:p-10">
+        <div className="bg-slate-950 p-8 text-white sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="space-y-3 lg:col-span-7">
-              <h2 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+            <div className="space-y-2.5 lg:col-span-7">
+              <h2 className="font-heading text-2xl font-semibold text-white sm:text-3xl">
                 Talk Directly With {siteConfig.ownerName} About Your Deck
               </h2>
-              <p className="text-sm leading-relaxed text-[#D0D7DD] sm:text-base">
+              <p className="text-sm leading-relaxed text-[#C7CFCA] sm:text-base">
                 Free on-site estimates across Seattle, WA with a clear written scope.
                 Call directly or text photos of your space for quick initial feedback.
               </p>
@@ -226,14 +218,14 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
               <a
                 href={siteConfig.phoneHref}
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-cedar-600 px-5 text-sm font-bold text-white transition-colors hover:bg-cedar-700"
+                className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
               >
                 <PhoneIcon className="h-4 w-4" />
                 <span>Call {siteConfig.phoneDisplay}</span>
               </a>
               <a
                 href={siteConfig.smsHref}
-                className="inline-flex h-12 items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition-colors hover:bg-white/15"
+                className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white/50"
               >
                 <MessageIcon className="h-4 w-4 text-cedar-400" />
                 <span>Text a Photo</span>

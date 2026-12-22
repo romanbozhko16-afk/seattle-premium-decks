@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { CameraIcon } from "@/components/Icons";
 
 interface ProjectPhotoSlotProps {
   src: string;
@@ -37,7 +36,7 @@ export function ProjectPhotoSlot({
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
       </div>
     );
@@ -49,121 +48,95 @@ export function ProjectPhotoSlot({
     <div
       role="img"
       aria-label={alt}
-      className={`relative flex flex-col justify-between overflow-hidden ${aspectClassName} ${
+      className={`relative flex flex-col justify-between overflow-hidden border ${aspectClassName} ${
         isHero
-          ? "bg-gradient-to-br from-[#202B33] via-[#1B252C] to-[#2B241E] text-[#FAF8F5]"
-          : "bg-gradient-to-br from-[#EFEAE1] via-[#E9E2D6] to-[#DFD5C5] text-[#182026]"
+          ? "border-line-strong bg-[#212925] text-[#F5F2EB]"
+          : "border-line bg-[#E7E1D5] text-ink"
       }`}
     >
-      {/* Subtle architectural wood-plank and framing linework */}
+      {/* Restrained architectural framing & deck-board linework */}
       <svg
         viewBox="0 0 640 400"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
       >
-        {/* Deck board horizontal perspective lines */}
+        {/* Subtle horizontal board spacing lines */}
         <g
-          stroke={isHero ? "#C97442" : "#9A4A20"}
-          strokeOpacity={isHero ? "0.22" : "0.18"}
-          strokeWidth="1.2"
+          stroke={isHero ? "#D48252" : "#8E411C"}
+          strokeOpacity={isHero ? "0.22" : "0.16"}
+          strokeWidth="1"
         >
-          <line x1="0" y1="240" x2="640" y2="240" />
-          <line x1="0" y1="265" x2="640" y2="265" />
-          <line x1="0" y1="292" x2="640" y2="292" />
-          <line x1="0" y1="322" x2="640" y2="322" />
-          <line x1="0" y1="356" x2="640" y2="356" />
-          <line x1="0" y1="392" x2="640" y2="392" />
+          <line x1="0" y1="248" x2="640" y2="248" />
+          <line x1="0" y1="274" x2="640" y2="274" />
+          <line x1="0" y1="302" x2="640" y2="302" />
+          <line x1="0" y1="334" x2="640" y2="334" />
+          <line x1="0" y1="370" x2="640" y2="370" />
         </g>
-        {/* Clean vertical railing & structural framing elevation */}
+        {/* Architectural timber post & rail drafting lines */}
         <g
-          stroke={isHero ? "#FAF8F5" : "#182026"}
+          stroke={isHero ? "#F5F2EB" : "#161B19"}
           strokeOpacity={isHero ? "0.14" : "0.12"}
-          strokeWidth="1.5"
+          strokeWidth="1"
           fill="none"
         >
-          <line x1="48" y1="120" x2="592" y2="120" strokeWidth="2.5" />
-          <line x1="48" y1="230" x2="592" y2="230" strokeWidth="2.5" />
-          <line x1="64" y1="120" x2="64" y2="240" strokeWidth="3" />
-          <line x1="236" y1="120" x2="236" y2="240" strokeWidth="3" />
-          <line x1="408" y1="120" x2="408" y2="240" strokeWidth="3" />
-          <line x1="576" y1="120" x2="576" y2="240" strokeWidth="3" />
-          <line x1="108" y1="120" x2="108" y2="230" />
-          <line x1="150" y1="120" x2="150" y2="230" />
-          <line x1="192" y1="120" x2="192" y2="230" />
-          <line x1="278" y1="120" x2="278" y2="230" />
-          <line x1="320" y1="120" x2="320" y2="230" />
-          <line x1="364" y1="120" x2="364" y2="230" />
-          <line x1="450" y1="120" x2="450" y2="230" />
-          <line x1="492" y1="120" x2="492" y2="230" />
-          <line x1="534" y1="120" x2="534" y2="230" />
+          <line x1="40" y1="116" x2="600" y2="116" strokeWidth="1.75" />
+          <line x1="40" y1="234" x2="600" y2="234" strokeWidth="1.75" />
+          <line x1="68" y1="116" x2="68" y2="248" strokeWidth="2" />
+          <line x1="238" y1="116" x2="238" y2="248" strokeWidth="2" />
+          <line x1="402" y1="116" x2="402" y2="248" strokeWidth="2" />
+          <line x1="572" y1="116" x2="572" y2="248" strokeWidth="2" />
+          <line x1="110" y1="116" x2="110" y2="234" />
+          <line x1="152" y1="116" x2="152" y2="234" />
+          <line x1="194" y1="116" x2="194" y2="234" />
+          <line x1="280" y1="116" x2="280" y2="234" />
+          <line x1="320" y1="116" x2="320" y2="234" />
+          <line x1="360" y1="116" x2="360" y2="234" />
+          <line x1="444" y1="116" x2="444" y2="234" />
+          <line x1="486" y1="116" x2="486" y2="234" />
+          <line x1="528" y1="116" x2="528" y2="234" />
         </g>
-        {/* Subtle PNW cedar corner accent bar */}
-        <rect
-          x="0"
-          y="0"
-          width="640"
-          height="5"
-          fill={isHero ? "#C97442" : "#9A4A20"}
-          fillOpacity={isHero ? "0.7" : "0.45"}
-        />
       </svg>
 
-      {/* Top Tag */}
-      <div className="relative z-10 flex items-center justify-between gap-2 p-4">
-        {label ? (
+      {/* Quiet top location caption */}
+      <div className="relative z-10 p-4">
+        {label && (
           <span
-            className={`inline-flex items-center rounded px-2.5 py-1 text-xs font-semibold tracking-wide ${
-              isHero
-                ? "bg-white/10 text-[#FAF8F5] backdrop-blur-xs"
-                : "bg-[#182026]/90 text-[#FAF8F5]"
+            className={`inline-block font-mono text-[10.5px] uppercase tracking-[0.1em] ${
+              isHero ? "text-[#D48252]" : "text-ink-muted"
             }`}
           >
             {label}
           </span>
-        ) : (
-          <span />
         )}
-        <span
-          className={`inline-flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium ${
-            isHero
-              ? "bg-black/30 text-[#E5DFD5]"
-              : "bg-white/75 text-[#3E4C56]"
-          }`}
-        >
-          <CameraIcon className="h-3.5 w-3.5" />
-          Photo Slot
-        </span>
       </div>
 
-      {/* Bottom Filename & Spec Box */}
-      <div className="relative z-10 p-4">
-        <div
-          className={`rounded-lg border px-3.5 py-2.5 ${
-            isHero
-              ? "border-white/15 bg-[#12181D]/85 text-[#FAF8F5]"
-              : "border-[#CFC7B9] bg-[#FAF8F5]/92 text-[#182026]"
+      {/* Quiet architectural filename footer strip (no camera badge chrome) */}
+      <div
+        className={`relative z-10 border-t px-4 py-2.5 ${
+          isHero
+            ? "border-white/15 bg-[#151C19]/88 text-[#E5E0D6]"
+            : "border-line bg-canvas/90 text-ink"
+        }`}
+      >
+        <p
+          className={`font-mono text-[11px] leading-snug ${
+            isHero ? "text-[#E6A47C]" : "text-cedar-700"
           }`}
         >
+          <span className="opacity-70">public/images/projects/</span>
+          <wbr />
+          <span className="font-medium">{filename}</span>
+        </p>
+        {subtitle && (
           <p
-            className={`font-mono text-[11px] font-medium leading-snug ${
-              isHero ? "text-[#E6A47C]" : "text-[#8C431E]"
+            className={`mt-0.5 text-[11.5px] ${
+              isHero ? "text-[#B6C0BC]" : "text-ink-muted"
             }`}
           >
-            <span className="opacity-75">public/images/projects/</span>
-            <wbr />
-            <span className="font-semibold">{filename}</span>
+            {subtitle}
           </p>
-          {subtitle && (
-            <p
-              className={`mt-1 text-xs ${
-                isHero ? "text-[#CBD3D8]" : "text-[#4D5A63]"
-              }`}
-            >
-              {subtitle}
-            </p>
-          )}
-        </div>
+        )}
       </div>
     </div>
   );

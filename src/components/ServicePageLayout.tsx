@@ -8,10 +8,8 @@ import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { EstimateForm } from "@/components/EstimateForm";
 import {
   ArrowRightIcon,
-  CheckCircleIcon,
   MessageIcon,
   PhoneIcon,
-  ShieldCheckIcon,
 } from "@/components/Icons";
 
 interface ServicePageLayoutProps {
@@ -34,53 +32,53 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         ])}
       />
 
-      {/* Top Service Hero */}
-      <section className="border-b border-line bg-slate-950 text-white">
+      {/* Editorial Warm Stone Header */}
+      <section className="border-b border-line-strong/80 bg-canvas">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#B6C0C8]">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
+          >
             <ol className="flex flex-wrap items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-white">
+                <Link href="/" className="hover:text-ink">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/#services" className="hover:text-white">
+                <Link href="/#services" className="hover:text-ink">
                   Services
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li className="font-semibold text-white">{service.h1}</li>
+              <li className="text-ink">{service.h1}</li>
             </ol>
           </nav>
 
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
-              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cedar-400">
-                <ShieldCheckIcon className="h-4 w-4" />
-                <span>
-                  {siteConfig.serviceAreaLabel} &middot; WA Lic #{siteConfig.license.number}
-                </span>
+              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-cedar-700">
+                {siteConfig.serviceAreaLabel} / WA Lic #{siteConfig.license.number}
               </p>
-              <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              <h1 className="font-heading text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[2.75rem]">
                 {service.h1}
               </h1>
-              <p className="max-w-2xl text-base leading-relaxed text-[#D0D7DD] sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-[17px]">
                 {service.subtitle}
               </p>
 
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href={siteConfig.phoneHref}
-                  className="inline-flex h-12 items-center gap-2 rounded-lg bg-cedar-600 px-5 text-sm font-bold text-white transition-colors hover:bg-cedar-700"
+                  className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
                 >
                   <PhoneIcon className="h-4 w-4" />
                   <span>Call {siteConfig.phoneDisplay}</span>
                 </a>
                 <a
                   href={siteConfig.smsHref}
-                  className="inline-flex h-12 items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 text-sm font-bold text-white transition-colors hover:bg-white/15"
+                  className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
                 >
                   <MessageIcon className="h-4 w-4 text-cedar-400" />
                   <span>Text a Photo for Estimate</span>
@@ -89,30 +87,28 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-white/15 shadow-2xl">
-                <ProjectPhotoSlot
-                  src={imageSrc}
-                  filename={service.imageFilename}
-                  alt={service.imageAlt}
-                  hasImage={imageExists}
-                  label={siteConfig.serviceAreaLabel}
-                  subtitle="Recommended: 1400 x 1000 px landscape photo"
-                  aspectClassName="aspect-[14/10]"
-                  variant="hero"
-                  priority
-                />
-              </div>
+              <ProjectPhotoSlot
+                src={imageSrc}
+                filename={service.imageFilename}
+                alt={service.imageAlt}
+                hasImage={imageExists}
+                label={siteConfig.serviceAreaLabel}
+                subtitle="Recommended: 1400 x 1000 px landscape photo"
+                aspectClassName="aspect-[14/10]"
+                variant="hero"
+                priority
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main Content + Scope */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      {/* Main Content + Quote Sidebar */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-12 lg:col-span-7">
+          <div className="space-y-14 lg:col-span-7">
             <div className="space-y-4">
-              <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+              <h2 className="font-heading text-2xl font-semibold text-ink sm:text-3xl">
                 {service.includedTitle}
               </h2>
               <p className="text-base leading-relaxed text-ink-secondary">
@@ -120,25 +116,26 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
               </p>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
-              {service.includedItems.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-line bg-surface p-5 shadow-2xs"
-                >
-                  <h3 className="font-heading text-base font-bold text-ink">
+            {/* Ruled 2x2 Architectural Spec Grid (No floating SaaS cards) */}
+            <div className="grid gap-x-8 gap-y-7 border-t border-line-strong pt-7 sm:grid-cols-2">
+              {service.includedItems.map((item, idx) => (
+                <div key={item.title} className="space-y-2">
+                  <span className="font-mono text-[11px] text-cedar-600">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-heading text-lg font-semibold text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  <p className="text-sm leading-relaxed text-ink-secondary">
                     {item.detail}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* Seattle-specific craftsmanship */}
-            <div className="rounded-xl border border-line bg-surface-muted p-6 sm:p-8">
-              <h2 className="font-heading text-xl font-bold text-ink sm:text-2xl">
+            {/* Seattle-Specific Standards (Left Accent Rule Block) */}
+            <div className="border-y border-line-strong bg-surface-muted/60 px-6 py-7 sm:px-8">
+              <h2 className="font-heading text-xl font-semibold text-ink sm:text-2xl">
                 {service.seattleSpecificTitle}
               </h2>
               <ul className="mt-4 space-y-3">
@@ -147,25 +144,31 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                     key={point}
                     className="flex items-start gap-3 text-sm leading-relaxed text-ink-secondary"
                   >
-                    <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-pine-700" />
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-cedar-600"
+                    />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Materials & Brands */}
+            {/* Materials & Hardware Ruled List (Zero pill-tag clouds) */}
             <div>
-              <h2 className="font-heading text-xl font-bold text-ink sm:text-2xl">
-                Materials &amp; Hardware We Use
+              <h2 className="font-heading text-xl font-semibold text-ink sm:text-2xl">
+                Materials &amp; Hardware Specified
               </h2>
-              <ul className="mt-4 flex flex-wrap gap-2.5">
-                {service.materialsUsed.map((material) => (
+              <ul className="mt-4 divide-y divide-line border-y border-line-strong">
+                {service.materialsUsed.map((material, idx) => (
                   <li
                     key={material}
-                    className="rounded-lg border border-line-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink"
+                    className="flex items-baseline gap-4 py-3 text-sm text-ink"
                   >
-                    {material}
+                    <span className="font-mono text-[11px] text-ink-muted">
+                      0{idx + 1}
+                    </span>
+                    <span className="font-medium">{material}</span>
                   </li>
                 ))}
               </ul>
@@ -173,13 +176,13 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
 
             {/* Service FAQs */}
             <div>
-              <h2 className="font-heading text-xl font-bold text-ink sm:text-2xl">
+              <h2 className="font-heading text-xl font-semibold text-ink sm:text-2xl">
                 Common Questions About This Service
               </h2>
-              <div className="mt-5 divide-y divide-line rounded-xl border border-line bg-surface">
+              <div className="mt-4 divide-y divide-line border-y border-line-strong">
                 {service.faqs.map((faq) => (
-                  <div key={faq.question} className="p-5">
-                    <h3 className="font-heading text-base font-bold text-ink">
+                  <div key={faq.question} className="py-5">
+                    <h3 className="font-heading text-base font-semibold text-ink">
                       {faq.question}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
@@ -193,9 +196,9 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
 
           {/* Quote Sidebar */}
           <aside className="lg:col-span-5">
-            <div className="space-y-6">
-              <div className="rounded-xl border border-line bg-surface p-6 shadow-sm">
-                <h2 className="font-heading text-xl font-bold text-ink">
+            <div className="space-y-8">
+              <div className="border border-line-strong bg-surface p-6">
+                <h2 className="font-heading text-2xl font-semibold text-ink">
                   Get a Free Written Quote
                 </h2>
                 <p className="mt-1.5 text-sm text-ink-secondary">
@@ -219,16 +222,16 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-line bg-surface-muted p-5">
-                <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-ink-muted">
+              <div className="border-t border-line-strong pt-5">
+                <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-muted">
                   Other Seattle Deck Services
                 </h3>
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-3 divide-y divide-line border-b border-line">
                   {otherServices.map((other) => (
                     <li key={other.slug}>
                       <Link
                         href={other.href}
-                        className="flex items-center justify-between rounded-lg bg-surface px-3.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:text-cedar-600"
+                        className="flex items-center justify-between py-3 text-sm font-medium text-ink transition-colors hover:text-cedar-600"
                       >
                         <span>{other.title}</span>
                         <ArrowRightIcon className="h-4 w-4 text-ink-muted" />
