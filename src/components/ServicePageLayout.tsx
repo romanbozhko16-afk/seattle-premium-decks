@@ -69,14 +69,14 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href={siteConfig.phoneHref}
-                  className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+                  className="inline-flex h-12 items-center gap-2 rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
                 >
                   <PhoneIcon className="h-4 w-4" />
                   <span>Call {siteConfig.phoneDisplay}</span>
                 </a>
                 <a
                   href={siteConfig.smsHref}
-                  className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                  className="inline-flex h-12 items-center gap-2 rounded-md bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
                 >
                   <MessageIcon className="h-4 w-4 text-cedar-400" />
                   <span>Text a Photo</span>
@@ -91,8 +91,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                 alt={service.imageAlt}
                 hasImage={imageExists}
                 label="Seattle, WA"
-                aspectClassName="aspect-[14/10]"
-                variant="hero"
+                aspectClassName="aspect-[4/3]"
                 priority
               />
             </div>

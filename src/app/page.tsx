@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { HERO_IMAGE } from "@/data/projects";
@@ -19,49 +20,41 @@ import {
   StarIcon,
 } from "@/components/Icons";
 
-const BRIEF_MATERIALS = [
+const SERVICE_CARDS = [
   {
-    name: "Trex",
-    note: "Capped composite in Enhance, Select, and Transcend lines.",
+    href: "/services/custom-decks",
+    title: "Custom Cedar Decks",
+    note: "Western Red Cedar with waterproofed framing.",
+    imageFilename: "service-custom-cedar-deck.jpg",
+    alt: "Custom Western Red Cedar deck built in Seattle",
   },
   {
-    name: "TimberTech / AZEK",
-    note: "Zero-wood-core PVC and composite built for shaded Seattle lots.",
+    href: "/services/composite-decking",
+    title: "Composite Decking",
+    note: "Trex, TimberTech / AZEK, Fiberon & Deckorators.",
+    imageFilename: "service-composite-deck.jpg",
+    alt: "Composite deck installation in Seattle",
   },
   {
-    name: "Fiberon",
-    note: "Moisture-capped composite with natural cedar and driftwood tones.",
+    href: "/services/deck-replacement",
+    title: "Replacement & Resurfacing",
+    note: "Full tear-downs or new boards over solid framing.",
+    imageFilename: "service-deck-replacement.jpg",
+    alt: "Replaced and resurfaced backyard deck in Seattle",
   },
   {
-    name: "Deckorators",
-    note: "Mineral-based Surestone boards with strong wet-weather grip.",
-  },
-  {
-    name: "Western Red Cedar",
-    note: "Tight-knot or clear cedar paired with butyl joist tape.",
-  },
-  {
-    name: "Railings & Lighting",
-    note: "Black aluminum, 316 stainless cable, cedar railings, and 12V lights.",
+    href: "/services/deck-repair-railings",
+    title: "Stairs, Railings & Lighting",
+    note: "Aluminum, stainless cable, wood railings & step lights.",
+    imageFilename: "service-railings-stairs.jpg",
+    alt: "Deck stairs, black aluminum railings, and step lighting in Seattle",
   },
 ];
 
 const STEPS = [
-  {
-    step: "01",
-    title: "Call or Text Photos",
-    detail: "Send 2 or 3 yard photos and rough dimensions to (206) 350-2525.",
-  },
-  {
-    step: "02",
-    title: "Walkthrough & Written Quote",
-    detail: "Konstantin checks framing on site and writes an itemized scope.",
-  },
-  {
-    step: "03",
-    title: "Clean, On-Schedule Build",
-    detail: "Proper flashing, joist tape, solid framing, and daily site cleanup.",
-  },
+  { num: "1", title: "Call or text photos", note: "Send 2 or 3 yard shots to (206) 350-2525." },
+  { num: "2", title: "Free on-site quote", note: "Walkthrough with written, itemized pricing." },
+  { num: "3", title: "Built clean & on time", note: "Proper flashing, joist tape, and solid framing." },
 ];
 
 export default function HomePage() {
@@ -75,130 +68,138 @@ export default function HomePage() {
     <>
       <JsonLd data={buildFaqSchema(siteConfig.faqs)} />
 
-      {/* 1. CLEAN MODERN HERO */}
-      <section className="bg-canvas">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-22">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="space-y-6 lg:col-span-6">
-              <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-                <span className="inline-flex items-center gap-1 font-medium text-ink">
-                  <StarIcon className="h-3.5 w-3.5 text-cedar-600" />
-                  <span>5.0 Google &amp; Thumbtack</span>
-                </span>
-                <span aria-hidden="true">/</span>
-                <span>WA #{siteConfig.license.number}</span>
-              </p>
+      {/* 1. FULL-BLEED VISUAL HERO */}
+      <section className="relative overflow-hidden bg-slate-950 text-white">
+        {heroExists && (
+          <Image
+            src={heroSrc}
+            alt={HERO_IMAGE.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        )}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/68 to-black/35 sm:from-black/82 sm:via-black/52 sm:to-black/15"
+        />
 
-              <h1 className="font-heading text-[2.3rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink sm:text-[3.35rem]">
-                Seattle Deck Builder: Custom, Composite &amp; Replacement
-              </h1>
+        <div className="relative z-10 mx-auto flex min-h-[500px] max-w-6xl items-center px-4 py-16 sm:px-6 lg:min-h-[580px] lg:px-8">
+          <div className="max-w-xl space-y-5">
+            <p className="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-white/90">
+              <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
+                <StarIcon className="h-3.5 w-3.5" />
+                <span>5.0 Google &amp; Thumbtack</span>
+              </span>
+              <span aria-hidden="true" className="text-white/40">&middot;</span>
+              <span>WA Lic #{siteConfig.license.number}</span>
+              <span aria-hidden="true" className="text-white/40">&middot;</span>
+              <span>Seattle, WA</span>
+            </p>
 
-              <p className="max-w-lg text-base leading-relaxed text-ink-secondary sm:text-lg">
-                Western Red Cedar, Trex, and TimberTech decks framed with proper
-                flashing and joist tape for Seattle rain.
-              </p>
+            <h1 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-[3.4rem]">
+              Custom Decks Built for Seattle.
+            </h1>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={siteConfig.phoneHref}
-                  className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
-                >
-                  <PhoneIcon className="h-4 w-4" />
-                  <span>Call {siteConfig.phoneDisplay}</span>
-                </a>
-                <a
-                  href={siteConfig.smsHref}
-                  className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
-                >
-                  <MessageIcon className="h-4 w-4 text-cedar-400" />
-                  <span>Text a Photo</span>
-                </a>
-                <a
-                  href="#free-estimate"
-                  className="px-1 text-sm font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-cedar-600"
-                >
-                  Free Quote
-                </a>
-              </div>
-            </div>
+            <p className="max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
+              Western Red Cedar, Trex &amp; TimberTech decks, replacements, and
+              railings built to last in Pacific Northwest rain.
+            </p>
 
-            <div className="lg:col-span-6">
-              <ProjectPhotoSlot
-                src={heroSrc}
-                filename={HERO_IMAGE.filename}
-                alt={HERO_IMAGE.alt}
-                hasImage={heroExists}
-                label="Seattle, WA"
-                aspectClassName="aspect-[16/11]"
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                priority
-                variant="hero"
-              />
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={siteConfig.phoneHref}
+                className="inline-flex h-12 items-center gap-2 rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cedar-700"
+              >
+                <PhoneIcon className="h-4 w-4" />
+                <span>Call {siteConfig.phoneDisplay}</span>
+              </a>
+              <a
+                href={siteConfig.smsHref}
+                className="inline-flex h-12 items-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-surface-muted"
+              >
+                <MessageIcon className="h-4 w-4 text-cedar-600" />
+                <span>Text Us a Photo</span>
+              </a>
+              <a
+                href="#free-estimate"
+                className="px-1 text-sm font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white"
+              >
+                Free Quote
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. SLIM REVIEWS MARQUEE BAR (Google & Thumbtack 5.0 reviews) */}
+      {/* 2. SLIM REVIEWS MARQUEE (44px tall) */}
       <ReviewsTicker />
 
-      {/* 3. SERVICES (4 clean rows) */}
-      <section id="services" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-22">
-        <div className="flex flex-col justify-between gap-4 pb-8 sm:flex-row sm:items-end">
-          <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
-            Services
+      {/* 3. WHAT WE BUILD (4 Visual Photo Cards) */}
+      <section id="services" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="flex items-end justify-between gap-4 pb-8">
+          <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+            What We Build
           </h2>
           <a
             href={siteConfig.phoneHref}
-            className="text-sm font-semibold text-cedar-700 hover:text-ink"
+            className="text-sm font-semibold text-cedar-600 hover:text-cedar-700"
           >
-            Call {siteConfig.phoneDisplay} for a free walkthrough
+            {siteConfig.phoneDisplay}
           </a>
         </div>
 
-        <div className="divide-y divide-line border-y border-line-strong">
-          {siteConfig.services.map((service, index) => (
-            <Link
-              key={service.slug}
-              href={service.href}
-              className="group grid items-center gap-3 py-6 transition-colors hover:bg-surface/70 md:grid-cols-12 md:px-2"
-            >
-              <div className="flex items-baseline gap-4 md:col-span-5">
-                <span className="font-mono text-xs text-cedar-600">
-                  0{index + 1}
-                </span>
-                <h3 className="font-heading text-xl font-semibold text-ink group-hover:text-cedar-600">
-                  {service.title}
-                </h3>
-              </div>
-              <p className="text-sm text-ink-secondary md:col-span-6">
-                {service.tagline}
-              </p>
-              <div className="flex md:col-span-1 md:justify-end">
-                <ArrowRightIcon className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-cedar-600" />
-              </div>
-            </Link>
-          ))}
+        <div className="grid gap-6 sm:grid-cols-2">
+          {SERVICE_CARDS.map((card) => {
+            const exists = hasProjectImage(card.imageFilename);
+            const src = getProjectImageSrc(card.imageFilename);
+            return (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="group block"
+              >
+                <ProjectPhotoSlot
+                  src={src}
+                  filename={card.imageFilename}
+                  alt={card.alt}
+                  hasImage={exists}
+                  aspectClassName="aspect-[16/10]"
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                />
+                <div className="mt-3 flex items-baseline justify-between gap-3">
+                  <div>
+                    <h3 className="font-heading text-lg font-bold text-ink group-hover:text-cedar-600">
+                      {card.title}
+                    </h3>
+                    <p className="mt-0.5 text-sm text-ink-secondary">{card.note}</p>
+                  </div>
+                  <ArrowRightIcon className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-cedar-600" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
-      {/* 4. PROJECTS GALLERY (Visual-first, 2-line captions) */}
-      <section className="border-y border-line bg-surface py-16 lg:py-22">
+      {/* 4. RECENT SEATTLE DECKS (Clean Photo Gallery) */}
+      <section className="bg-surface-muted py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 pb-8">
-            <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
-              Recent Seattle Builds
+            <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+              Recent Seattle Decks
             </h2>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-cedar-600"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-cedar-600"
             >
-              <span>All projects</span>
+              <span>See all</span>
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project) => (
               <article key={project.id} className="group">
                 <ProjectPhotoSlot
@@ -208,10 +209,10 @@ export default function HomePage() {
                   hasImage={project.hasImage}
                   label={project.neighborhood}
                 />
-                <h3 className="mt-3.5 font-heading text-lg font-semibold leading-snug text-ink">
+                <h3 className="mt-3 font-heading text-base font-bold text-ink">
                   {project.title}
                 </h3>
-                <p className="mt-1 text-xs text-ink-muted">
+                <p className="mt-0.5 text-xs text-ink-muted">
                   {project.neighborhood} &middot; {project.material} &middot;{" "}
                   {project.size}
                 </p>
@@ -221,136 +222,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. MATERIALS & BRANDS */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-22">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
-              Materials We Build With
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-              We bring physical composite and cedar samples to your walkthrough so
-              you can check color and traction in Seattle daylight.
-            </p>
-          </div>
+      {/* 5. HOW IT WORKS + BRANDS (Ultra-clean, low-text strip) */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+          How It Works
+        </h2>
 
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-8">
-            {BRIEF_MATERIALS.map((item) => (
-              <div key={item.name} className="border-t border-line pt-4">
-                <h3 className="font-heading text-lg font-semibold text-ink">
-                  {item.name}
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
+          {STEPS.map((step) => (
+            <div key={step.num} className="flex items-start gap-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-muted font-heading text-sm font-bold text-cedar-600">
+                {step.num}
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-bold text-ink">
+                  {step.title}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-                  {item.note}
-                </p>
+                <p className="mt-1 text-sm text-ink-secondary">{step.note}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
+
+        <p className="mt-10 border-t border-line pt-6 text-xs leading-relaxed text-ink-muted">
+          <strong className="font-semibold text-ink">Materials:</strong> Trex &middot;
+          TimberTech / AZEK &middot; Fiberon &middot; Deckorators &middot; Western Red
+          Cedar &middot; Aluminum &amp; Cable Railings. Free on-site estimates with
+          written, itemized scope. Licensed, Bonded &amp; Insured (WA #
+          {siteConfig.license.number}).
+        </p>
       </section>
 
-      {/* 6. PROCESS & PRICING */}
-      <section className="bg-slate-950 py-16 text-[#EAE6DE] lg:py-22">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-8 sm:flex-row sm:items-end">
-            <h2 className="font-heading text-3xl font-semibold text-white sm:text-4xl">
-              Simple Process, Written Pricing
-            </h2>
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-cedar-400 hover:text-white"
-            >
-              <PhoneIcon className="h-4 w-4" />
-              <span>{siteConfig.phoneDisplay}</span>
-            </a>
-          </div>
-
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {STEPS.map((item) => (
-              <div key={item.step}>
-                <span className="font-mono text-xs text-cedar-400">
-                  {item.step}
-                </span>
-                <h3 className="mt-2 font-heading text-xl font-semibold text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#BCC5C0]">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-white/15 pt-8 lg:flex-row lg:items-center">
-            <p className="max-w-2xl text-sm leading-relaxed text-[#C7CFCA]">
-              <strong className="font-semibold text-white">
-                Free on-site estimates with written, itemized scope.
-              </strong>{" "}
-              Final pricing reflects deck size, height off grade, demolition, cedar
-              vs. composite or PVC, stairs, railings, and Seattle SDCI permits.
-            </p>
-            <a
-              href="#free-estimate"
-              className="inline-flex h-11 shrink-0 items-center justify-center rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
-            >
-              Schedule Walkthrough
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. SEATTLE NEIGHBORHOODS + FREE ESTIMATE FORM */}
+      {/* 6. FREE ESTIMATE SECTION */}
       <section
         id="free-estimate"
-        className="bg-canvas py-16 lg:py-22"
+        className="border-t border-line bg-surface-muted py-16 lg:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
+          <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
               <div>
-                <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
+                <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
                   Get a Free Estimate
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                  Text yard photos for the fastest reply, or send project details
-                  here to schedule a free walkthrough with {siteConfig.ownerName}.
+                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  Call or text yard photos directly to {siteConfig.ownerName}, or
+                  send your project details here.
                 </p>
               </div>
 
               <div className="space-y-2.5">
                 <a
                   href={siteConfig.phoneHref}
-                  className="flex items-center justify-between rounded-[2px] bg-slate-950 px-5 py-3.5 text-white transition-colors hover:bg-slate-800"
+                  className="flex items-center justify-between rounded-md bg-slate-950 px-5 py-3.5 text-white transition-colors hover:bg-slate-800"
                 >
-                  <span className="font-heading text-lg font-semibold">
+                  <span className="font-heading text-lg font-bold">
                     {siteConfig.phoneDisplay}
                   </span>
                   <PhoneIcon className="h-4 w-4 text-cedar-400" />
                 </a>
                 <a
                   href={siteConfig.smsHref}
-                  className="flex items-center justify-between rounded-[2px] border border-line-strong bg-surface px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                  className="flex items-center justify-between rounded-md bg-cedar-600 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
                 >
                   <span>Text Yard Photos</span>
-                  <MessageIcon className="h-4 w-4 text-cedar-600" />
+                  <MessageIcon className="h-4 w-4" />
                 </a>
               </div>
 
-              <div className="space-y-2 border-t border-line pt-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
-                  Serving Seattle, WA &middot; SDCI Permit Ready
+              <div className="space-y-2 pt-2">
+                <p className="text-xs font-semibold text-ink">
+                  Serving Seattle, WA (SDCI Permits &amp; Inspections)
                 </p>
                 <SeattleServiceStrip />
               </div>
-
-              <p className="font-mono text-xs text-ink-muted">
-                {siteConfig.email} &middot; WA #{siteConfig.license.number} (
-                {siteConfig.license.status})
-              </p>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="border border-line-strong bg-surface p-6 sm:p-8">
+              <div className="rounded-lg bg-white p-6 shadow-xs sm:p-8">
                 <EstimateForm idPrefix="home-estimate" />
               </div>
             </div>
@@ -358,18 +307,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. ULTRA-COMPACT FAQ BAR (All 7 answers in raw HTML + FAQPage JSON-LD, minimal visual footprint) */}
-      <section id="faq" className="border-t border-line bg-surface py-10">
+      {/* 7. SINGLE-ROW EXPANDABLE FAQ (44px collapsed; 100% raw HTML + FAQPage JSON-LD) */}
+      <section id="faq" className="border-t border-line bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-3 flex items-baseline justify-between gap-4">
-            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-ink-muted">
-              Quick Answers (Seattle Deck FAQ)
-            </h2>
-            <span className="hidden font-mono text-[11px] text-ink-muted sm:inline">
-              Click any question to expand
-            </span>
-          </div>
-          <FaqAccordion items={siteConfig.faqs} compact />
+          <FaqAccordion items={siteConfig.faqs} singleLineDrawer />
         </div>
       </section>
     </>

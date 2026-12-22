@@ -188,14 +188,14 @@ export function EstimateForm({
             <div className="flex flex-wrap gap-2.5 pt-1">
               <a
                 href={smsDirectHref}
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-cedar-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+                className="inline-flex h-11 items-center gap-2 rounded-md bg-cedar-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
               >
                 <MessageIcon className="h-4 w-4" />
                 <span>Send via Text: {siteConfig.phoneDisplay}</span>
               </a>
               <a
                 href={mailtoDirectHref}
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                className="inline-flex h-11 items-center gap-2 rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
               >
                 <span>Open in Email</span>
               </a>
@@ -217,7 +217,7 @@ export function EstimateForm({
   }
 
   const inputClass =
-    "h-11 w-full rounded-[2px] border border-line-strong bg-surface px-3.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ink focus:outline-none";
+    "h-11 w-full rounded-md border border-line bg-white px-3.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ink focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -225,9 +225,9 @@ export function EstimateForm({
         <div>
           <label
             htmlFor={`${idPrefix}-name`}
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-ink-secondary"
+            className="mb-1.5 block text-sm font-medium text-ink"
           >
-            Your Name <span className="text-cedar-600">*</span>
+            Name <span className="text-cedar-600">*</span>
           </label>
           <input
             id={`${idPrefix}-name`}
@@ -252,7 +252,7 @@ export function EstimateForm({
         <div>
           <label
             htmlFor={`${idPrefix}-phone`}
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-ink-secondary"
+            className="mb-1.5 block text-sm font-medium text-ink"
           >
             Phone Number <span className="text-cedar-600">*</span>
           </label>
@@ -281,7 +281,7 @@ export function EstimateForm({
         <div>
           <label
             htmlFor={`${idPrefix}-neighborhood`}
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-ink-secondary"
+            className="mb-1.5 block text-sm font-medium text-ink"
           >
             Seattle Neighborhood or ZIP <span className="text-cedar-600">*</span>
           </label>
@@ -312,7 +312,7 @@ export function EstimateForm({
         <div>
           <label
             htmlFor={`${idPrefix}-email`}
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-ink-secondary"
+            className="mb-1.5 block text-sm font-medium text-ink"
           >
             Email <span className="font-normal normal-case tracking-normal text-ink-muted">(Optional)</span>
           </label>
@@ -339,7 +339,7 @@ export function EstimateForm({
       <div>
         <label
           htmlFor={`${idPrefix}-projectType`}
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-ink-secondary"
+          className="mb-1.5 block text-sm font-medium text-ink"
         >
           Project Type
         </label>
@@ -361,7 +361,7 @@ export function EstimateForm({
       <div>
         <label
           htmlFor={`${idPrefix}-details`}
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-ink-secondary"
+          className="mb-1.5 block text-sm font-medium text-ink"
         >
           Project Details
         </label>
@@ -372,20 +372,20 @@ export function EstimateForm({
           value={values.details}
           onChange={handleChange}
           placeholder="Approximate size (for example, 12x16 ft), height off the ground, cedar vs. composite preference, and whether an old deck needs demo."
-          className="w-full rounded-[2px] border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ink focus:outline-none"
+          className="w-full rounded-md border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-ink focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor={`${idPrefix}-photos`}
-          className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.06em] text-ink-secondary"
+          className="mb-1.5 block text-sm font-medium text-ink"
         >
           Attach Photos <span className="font-normal normal-case tracking-normal text-ink-muted">(Optional, up to 5)</span>
         </label>
         <label
           htmlFor={`${idPrefix}-photos`}
-          className="flex cursor-pointer items-center justify-between gap-3 rounded-[2px] border border-dashed border-line-strong bg-canvas px-4 py-3 text-sm text-ink-secondary transition-colors hover:border-ink"
+          className="flex cursor-pointer items-center justify-between gap-3 rounded-md border border-dashed border-line-strong bg-canvas px-4 py-3 text-sm text-ink-secondary transition-colors hover:border-ink"
         >
           <span className="flex items-center gap-2.5">
             <CameraIcon className="h-4 w-4 shrink-0 text-cedar-600" />
@@ -426,7 +426,7 @@ export function EstimateForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className={`inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700 disabled:opacity-60 ${
+          className={`inline-flex h-12 items-center justify-center whitespace-nowrap rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700 disabled:opacity-60 ${
             compact ? "w-full" : "sm:flex-1"
           }`}
         >
@@ -434,7 +434,7 @@ export function EstimateForm({
         </button>
         <a
           href={siteConfig.phoneHref}
-          className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[2px] border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+          className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
         >
           <PhoneIcon className="h-4 w-4 text-cedar-600" />
           <span>{siteConfig.phoneDisplay}</span>

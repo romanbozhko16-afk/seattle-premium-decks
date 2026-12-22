@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #f5f2eb;
-  --surface: #fcfbf8;
-  --surface-muted: #eae5da;
-  --ink: #161b19;
-  --ink-secondary: #3b4440;
-  --ink-muted: #5c6661;
-  --cedar-600: #8e411c;
-  --cedar-700: #723214;
-  --cedar-400: #d48252;
-  --cedar-50: #f4ebe4;
-  --pine-700: #234c38;
-  --pine-50: #e7efe9;
-  --slate-950: #151c19;
-  --slate-900: #1d2622;
-  --slate-800: #2c3832;
-  --line: #d8d1c4;
-  --line-strong: #b8afa0;
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f6f5f2;
+  --ink: #121514;
+  --ink-secondary: #48504d;
+  --ink-muted: #6c7571;
+  --cedar-600: #b24c1e;
+  --cedar-700: #933c15;
+  --cedar-400: #e08b5c;
+  --cedar-50: #fbf2ec;
+  --pine-700: #1f543b;
+  --pine-50: #ebf4ef;
+  --slate-950: #111514;
+  --slate-900: #191f1d;
+  --slate-800: #2a3330;
+  --line: #e6e4de;
+  --line-strong: #d0cdc4;
 }
 
 @theme inline {
@@ -38,9 +38,9 @@
   --color-slate-800: var(--slate-800);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
@@ -58,7 +58,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 :focus-visible {
@@ -66,7 +66,6 @@ h3 {
   outline-offset: 2px;
 }
 
-/* Safe bottom spacing on mobile for the fixed Call / Text bar */
 @media (max-width: 767px) {
   body {
     padding-bottom: 4.5rem;
@@ -102,7 +101,7 @@ h3 {
 .spd-marquee-track {
   display: flex;
   width: max-content;
-  animation: spd-marquee 38s linear infinite;
+  animation: spd-marquee 40s linear infinite;
 }
 
 .spd-marquee-wrap:hover .spd-marquee-track,
@@ -115,4 +114,3 @@ h3 {
     animation: none;
   }
 }
-

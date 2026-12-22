@@ -17,22 +17,20 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand */}
         <Link
           href="/"
           className="flex min-w-0 items-center gap-2.5 text-left"
           onClick={() => setMenuOpen(false)}
         >
-          <BrandMark className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
-          <span className="truncate font-heading text-[16px] font-semibold tracking-tight text-ink sm:text-[18px]">
+          <BrandMark className="h-7 w-7 shrink-0" />
+          <span className="truncate font-heading text-[16px] font-bold tracking-tight text-ink sm:text-[17px]">
             {siteConfig.businessName}
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
           {siteConfig.navigation.map((item) => {
             const isActive =
               item.href !== "/#services" &&
@@ -51,7 +49,6 @@ export function Header() {
           })}
         </nav>
 
-        {/* Desktop Actions */}
         <div className="hidden items-center gap-4 md:flex">
           <a
             href={siteConfig.phoneHref}
@@ -62,20 +59,19 @@ export function Header() {
           </a>
           <Link
             href="/contact"
-            className="inline-flex h-10 items-center justify-center rounded-[2px] bg-slate-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-600"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-cedar-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
           >
             Free Estimate
           </Link>
         </div>
 
-        {/* Mobile Actions */}
         <div className="flex items-center gap-2 md:hidden">
           <a
             href={siteConfig.phoneHref}
             aria-label={`Call ${siteConfig.phoneDisplay}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-[2px] bg-slate-950 px-3 text-xs font-semibold text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-cedar-600 px-3 text-xs font-semibold text-white"
           >
-            <PhoneIcon className="h-3.5 w-3.5 text-cedar-400" />
+            <PhoneIcon className="h-3.5 w-3.5" />
             <span>Call</span>
           </a>
           <button
@@ -84,7 +80,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-panel"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-line-strong bg-surface text-ink"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-ink"
           >
             {menuOpen ? (
               <CloseIcon className="h-5 w-5" />
@@ -95,11 +91,10 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Dropdown Navigation */}
       {menuOpen && (
         <div
           id="mobile-nav-panel"
-          className="border-t border-line bg-surface px-4 pb-5 pt-3 shadow-md md:hidden"
+          className="border-t border-line bg-white px-4 pb-5 pt-3 shadow-lg md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {siteConfig.services.map((service) => (
@@ -138,14 +133,14 @@ export function Header() {
           <div className="mt-4 grid grid-cols-2 gap-2">
             <a
               href={siteConfig.phoneHref}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[2px] bg-slate-950 px-3 text-[13px] font-semibold text-white"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-slate-950 px-3 text-[13px] font-semibold text-white"
             >
               <PhoneIcon className="h-3.5 w-3.5 text-cedar-400" />
               <span>{siteConfig.phoneDisplay}</span>
             </a>
             <a
               href={siteConfig.smsHref}
-              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[2px] bg-cedar-600 px-3 text-[13px] font-semibold text-white"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-cedar-600 px-3 text-[13px] font-semibold text-white"
             >
               <MessageIcon className="h-3.5 w-3.5" />
               <span>Text a Photo</span>
