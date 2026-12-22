@@ -52,13 +52,15 @@ export function Header() {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href={siteConfig.phoneHref}
-            className="cta-heartbeat inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:text-cedar-600"
+            data-cta="call-header"
+            className="cta-heartbeat cta-heartbeat-light inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:text-cedar-600"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-cedar-600" />
             <span>{siteConfig.phoneDisplay}</span>
           </a>
           <Link
             href="/contact"
+            data-cta="estimate-header"
             className="cta-heartbeat inline-flex h-10 items-center justify-center rounded-md bg-cedar-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
           >
             Free Estimate
@@ -68,6 +70,7 @@ export function Header() {
         <div className="flex items-center gap-2 md:hidden">
           <a
             href={siteConfig.phoneHref}
+            data-cta="call-mobile-header"
             aria-label={`Call ${siteConfig.phoneDisplay}`}
             className="cta-heartbeat inline-flex h-9 items-center gap-1.5 rounded-md bg-cedar-600 px-3 text-xs font-semibold text-white"
           >

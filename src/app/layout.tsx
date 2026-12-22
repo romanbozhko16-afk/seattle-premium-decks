@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/siteConfig";
@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { JsonLd } from "@/components/JsonLd";
-import { buildLocalBusinessSchema } from "@/lib/schema";
+import { buildLocalBusinessSchema, buildWebSiteSchema } from "@/lib/schema";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -21,6 +21,12 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -41,6 +47,21 @@ export const metadata: Metadata = {
     title: "Seattle Premium Decks | Custom Wood & Composite Deck Builder in Seattle, WA",
     description:
       "5.0-star licensed Seattle deck builder (#SEATTPD749L2). Custom cedar decks, Trex & TimberTech composite decking, deck replacement, and railings. Call or text (206) 350-2525.",
+    images: [
+      {
+        url: "/images/projects/hero-seattle-deck.jpg",
+        width: 1344,
+        height: 756,
+        alt: "Custom Seattle composite and cedar deck built by Seattle Premium Decks",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Seattle Premium Decks | Custom & Composite Deck Builder in Seattle, WA",
+    description:
+      "5.0-star licensed Seattle deck builder (#SEATTPD749L2). Call or text (206) 350-2525 for a free on-site estimate.",
+    images: ["/images/projects/hero-seattle-deck.jpg"],
   },
   robots: {
     index: true,
@@ -50,7 +71,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-snippet": -1,
       "max-image-preview": "large",
-      "max-video-preview": "large",
+      "max-video-preview": -1,
     },
   },
 };
@@ -73,6 +94,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <JsonLd data={buildLocalBusinessSchema()} />
+        <JsonLd data={buildWebSiteSchema()} />
         <Header />
         <main id="main-content" className="flex-1">
           {children}

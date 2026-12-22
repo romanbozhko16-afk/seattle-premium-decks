@@ -8,12 +8,29 @@ export function buildLocalBusinessSchema() {
     "@id": `${siteConfig.siteUrl}/#business`,
     name: siteConfig.businessName,
     url: siteConfig.siteUrl,
+    image: `${siteConfig.siteUrl}/images/projects/hero-seattle-deck.jpg`,
     telephone: "+1-206-350-2525",
     email: siteConfig.email,
+    founder: {
+      "@type": "Person",
+      name: siteConfig.ownerName,
+    },
     description:
       "Licensed, bonded, and insured Seattle deck builder specializing in custom Western Red Cedar decks, Trex and TimberTech composite decking, deck replacement, resurfacing, stairs, railings, and low-voltage lighting strictly in Seattle, WA.",
     priceRange: "$$-$$$",
     openingHours: siteConfig.hours.schemaOpeningHours,
+    knowsAbout: [
+      "Custom Wood Decks",
+      "Western Red Cedar Decking",
+      "Trex Composite Decking",
+      "TimberTech AZEK PVC Decking",
+      "Fiberon Composite Decking",
+      "Deckorators Mineral Composite",
+      "Deck Replacement and Resurfacing",
+      "Aluminum and Stainless Cable Railings",
+      "Low-Voltage Deck Lighting",
+      "Seattle SDCI Deck Permits",
+    ],
     areaServed: [
       {
         "@type": "City",
@@ -83,6 +100,20 @@ export function buildLocalBusinessSchema() {
   };
 }
 
+export function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.siteUrl}/#website`,
+    url: siteConfig.siteUrl,
+    name: siteConfig.businessName,
+    description: siteConfig.tagline,
+    publisher: {
+      "@id": `${siteConfig.siteUrl}/#business`,
+    },
+  };
+}
+
 export function buildFaqSchema(faqs: readonly FaqItem[]) {
   return {
     "@context": "https://schema.org",
@@ -106,6 +137,7 @@ export function buildServiceSchema(service: ServicePageDetail) {
     serviceType: service.schemaServiceType,
     description: service.metaDescription,
     url: `${siteConfig.siteUrl}${service.href}`,
+    image: `${siteConfig.siteUrl}/images/projects/${service.imageFilename}`,
     provider: {
       "@type": ["HomeAndConstructionBusiness", "GeneralContractor"],
       "@id": `${siteConfig.siteUrl}/#business`,

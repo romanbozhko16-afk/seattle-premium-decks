@@ -2,7 +2,11 @@ import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import type { ServicePageDetail } from "@/data/services";
 import { getProjectImageSrc, hasProjectImage } from "@/lib/media";
-import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildServiceSchema,
+} from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { EstimateForm } from "@/components/EstimateForm";
@@ -25,6 +29,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
   return (
     <>
       <JsonLd data={buildServiceSchema(service)} />
+      <JsonLd data={buildFaqSchema(service.faqs)} />
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", href: "/" },

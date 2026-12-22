@@ -426,15 +426,17 @@ export function EstimateForm({
         <button
           type="submit"
           disabled={status === "submitting"}
+          data-cta="estimate-submit"
           className={`cta-heartbeat inline-flex h-12 items-center justify-center whitespace-nowrap rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700 disabled:opacity-60 ${
             compact ? "w-full" : "sm:flex-1"
           }`}
         >
-          {status === "submitting" ? "Sending Request..." : "Request Free On-Site Estimate"}
+          {status === "submitting" ? "Sending Request..." : "Request Free Estimate"}
         </button>
         <a
           href={siteConfig.phoneHref}
-          className="cta-heartbeat inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
+          data-cta="call-form"
+          className="cta-heartbeat cta-heartbeat-light inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
         >
           <PhoneIcon className="h-4 w-4 text-cedar-600" />
           <span>{siteConfig.phoneDisplay}</span>
