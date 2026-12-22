@@ -11,7 +11,7 @@ import { buildFaqSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { EstimateForm } from "@/components/EstimateForm";
-import { FaqAccordion, SeattleServiceStrip } from "@/components/FaqAccordion";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { ReviewsTicker } from "@/components/ReviewsTicker";
 import {
   ArrowRightIcon,
@@ -34,19 +34,13 @@ const SERVICES = [
   {
     href: "/services/deck-replacement",
     title: "Replacement & Resurfacing",
-    note: "Full rebuilds or new boards over sound framing.",
+    note: "Full rebuilds or new boards over solid framing.",
   },
   {
     href: "/services/deck-repair-railings",
     title: "Stairs, Railings & Lighting",
     note: "Aluminum, stainless cable & 12V step lights.",
   },
-];
-
-const STEPS = [
-  { num: "1", title: "Call or text photos", note: "Send 2 or 3 yard shots to (206) 350-2525." },
-  { num: "2", title: "Free on-site quote", note: "Walkthrough with written, itemized pricing." },
-  { num: "3", title: "Clean, on-schedule build", note: "Proper flashing, joist tape, and solid framing." },
 ];
 
 export default function HomePage() {
@@ -77,7 +71,7 @@ export default function HomePage() {
           className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/68 to-black/35 sm:from-black/80 sm:via-black/48 sm:to-black/15"
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[500px] max-w-6xl items-center px-4 py-16 sm:px-6 lg:min-h-[570px] lg:px-8">
+        <div className="relative z-10 mx-auto flex min-h-[500px] max-w-6xl items-center px-4 py-16 sm:px-6 lg:min-h-[560px] lg:px-8">
           <div className="max-w-xl space-y-5">
             <p className="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-white/95">
               <span className="inline-flex items-center gap-1 font-semibold text-amber-400">
@@ -96,7 +90,7 @@ export default function HomePage() {
 
             <p className="max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
               Western Red Cedar, Trex &amp; TimberTech decks, replacements, and
-              railings built to last in Pacific Northwest rain.
+              railings built for Pacific Northwest rain.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -121,39 +115,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. SLIM REVIEWS MARQUEE (44px tall) */}
+      {/* 2. SLIM REVIEWS MARQUEE */}
       <ReviewsTicker />
 
-      {/* 3. WHAT WE BUILD (4 Clean Clickable Service Blocks, Zero Photo Duplication) */}
-      <section id="services" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      {/* 3. CORE SERVICES */}
+      <section id="services" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service) => (
             <Link
               key={service.href}
               href={service.href}
-              className="group flex flex-col justify-between rounded-lg border border-line bg-white p-5 transition-colors hover:border-cedar-600/50 hover:bg-surface-muted/60"
+              className="group rounded-lg border border-line bg-white p-5 transition-colors hover:border-cedar-600/50 hover:bg-surface-muted/60"
             >
-              <div>
+              <div className="flex items-center justify-between gap-2">
                 <h2 className="font-heading text-base font-bold text-ink group-hover:text-cedar-600">
                   {service.title}
                 </h2>
-                <p className="mt-1.5 text-sm leading-snug text-ink-secondary">
-                  {service.note}
-                </p>
+                <ArrowRightIcon className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-cedar-600" />
               </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-cedar-600">
-                <span>View details</span>
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </span>
+              <p className="mt-1.5 text-sm leading-snug text-ink-secondary">
+                {service.note}
+              </p>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 4. RECENT SEATTLE DECKS (6 Unique Photos, Visual-First) */}
-      <section className="bg-surface-muted py-16 lg:py-20">
+      {/* 4. RECENT SEATTLE DECKS */}
+      <section className="bg-surface-muted py-14 lg:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4 pb-8">
+          <div className="flex items-end justify-between gap-4 pb-7">
             <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
               Recent Seattle Decks
             </h2>
@@ -161,7 +152,7 @@ export default function HomePage() {
               href="/projects"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-cedar-600"
             >
-              <span>All 8 projects</span>
+              <span>All projects</span>
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
           </div>
@@ -189,36 +180,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. HOW IT WORKS + FREE ESTIMATE (Unified High-Conversion Booking Band) */}
-      <section id="free-estimate" className="bg-white py-16 lg:py-20">
+      {/* 5. FREE ESTIMATE */}
+      <section id="free-estimate" className="bg-white py-14 lg:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          {/* 3-Step Strip */}
-          <div className="grid gap-6 border-b border-line pb-12 md:grid-cols-3">
-            {STEPS.map((step) => (
-              <div key={step.num} className="flex items-start gap-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cedar-50 font-heading text-sm font-bold text-cedar-600">
-                  {step.num}
-                </span>
-                <div>
-                  <h3 className="font-heading text-base font-bold text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-ink-secondary">{step.note}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Direct Booking & Form */}
-          <div className="mt-12 grid gap-10 lg:grid-cols-12">
+          <div className="grid gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
               <div>
                 <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
-                  Get Your Free Estimate
+                  Get a Free Estimate
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   Call or text yard photos directly to {siteConfig.ownerName}, or
-                  request a free on-site walkthrough with written, itemized pricing.
+                  request a free on-site walkthrough with written pricing.
                 </p>
               </div>
 
@@ -243,19 +216,10 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <div className="space-y-3 border-t border-line pt-5">
-                <p className="text-xs leading-relaxed text-ink-muted">
-                  <strong className="font-semibold text-ink">Brands:</strong> Trex
-                  &middot; TimberTech / AZEK &middot; Fiberon &middot; Deckorators
-                  &middot; Western Red Cedar &middot; Aluminum &amp; Cable Railings.
-                </p>
-                <div className="space-y-1.5">
-                  <p className="text-xs font-semibold text-ink">
-                    Serving Seattle, WA &middot; WA #{siteConfig.license.number}
-                  </p>
-                  <SeattleServiceStrip />
-                </div>
-              </div>
+              <p className="text-xs text-ink-muted">
+                Serving Seattle, WA &middot; WA #{siteConfig.license.number} &middot;{" "}
+                {siteConfig.license.status}
+              </p>
             </div>
 
             <div className="lg:col-span-7">
@@ -267,7 +231,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. SINGLE-ROW EXPANDABLE FAQ (44px collapsed; 100% raw HTML + FAQPage JSON-LD) */}
+      {/* 6. SINGLE-ROW EXPANDABLE FAQ (40px collapsed; 100% raw HTML + FAQPage JSON-LD) */}
       <section id="faq" className="border-t border-line bg-surface-muted/60">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <FaqAccordion items={siteConfig.faqs} singleLineDrawer />

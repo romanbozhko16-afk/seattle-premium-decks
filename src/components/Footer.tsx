@@ -5,38 +5,32 @@ import { BrandMark } from "@/components/Icons";
 export function Footer() {
   return (
     <footer className="border-t border-slate-800 bg-slate-950 text-[#D8D5CE]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="space-y-3 md:col-span-5">
+      <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+          <div className="space-y-2.5">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <BrandMark className="h-7 w-7 shrink-0" />
-              <span className="font-heading text-lg font-semibold text-white">
+              <span className="font-heading text-base font-bold text-white">
                 {siteConfig.businessName}
               </span>
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-[#AEB8B3]">
-              Custom cedar and composite deck builder based in Seattle, WA. WA
-              License #{siteConfig.license.number} ({siteConfig.license.status}).
-            </p>
-            <p className="text-sm font-semibold text-white">
-              <a href={siteConfig.phoneHref} className="hover:text-cedar-400">
+            <p className="text-sm text-[#AEB8B3]">
+              <a href={siteConfig.phoneHref} className="font-semibold text-white hover:text-cedar-400">
                 {siteConfig.phoneDisplay}
               </a>
               <span className="mx-2 text-white/30">&middot;</span>
-              <a
-                href={siteConfig.emailHref}
-                className="font-normal text-[#C2C9C5] hover:text-white"
-              >
+              <a href={siteConfig.emailHref} className="hover:text-white">
                 {siteConfig.email}
               </a>
             </p>
+            <p className="text-xs text-[#8D9893]">
+              {siteConfig.serviceAreaLabel} &middot; WA #{siteConfig.license.number} (
+              {siteConfig.license.status})
+            </p>
           </div>
 
-          <div className="md:col-span-4">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-cedar-400">
-              Services
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm text-[#C2C9C5]">
+          <div className="flex flex-wrap gap-x-8 gap-y-4 text-sm text-[#C2C9C5]">
+            <ul className="space-y-1.5">
               {siteConfig.services.map((service) => (
                 <li key={service.slug}>
                   <Link href={service.href} className="hover:text-white">
@@ -45,13 +39,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.12em] text-cedar-400">
-              Company
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm text-[#C2C9C5]">
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/projects" className="hover:text-white">
                   Projects
@@ -59,7 +47,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-white">
-                  About {siteConfig.ownerName}
+                  About
                 </Link>
               </li>
               <li>
@@ -89,12 +77,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-[#8D9893] sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; 2026 {siteConfig.businessName}. {siteConfig.serviceAreaLabel}. 5.0
-            Google ({siteConfig.ratings.google.count}) &middot; 5.0 Thumbtack (
-            {siteConfig.ratings.thumbtack.count}).
-          </p>
+        <div className="mt-7 flex flex-col gap-1 border-t border-white/10 pt-4 text-xs text-[#8D9893] sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; 2026 {siteConfig.businessName}</p>
           <p>{siteConfig.hours.display}</p>
         </div>
       </div>
