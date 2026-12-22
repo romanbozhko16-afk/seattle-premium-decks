@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #faf8f5;
+  --surface: #ffffff;
+  --surface-muted: #f2efe9;
+  --ink: #182026;
+  --ink-secondary: #3e4c56;
+  --ink-muted: #596670;
+  --cedar-600: #9a4a20;
+  --cedar-700: #7e3b18;
+  --cedar-400: #c97442;
+  --cedar-50: #fbf3ee;
+  --pine-700: #25523d;
+  --pine-50: #eaf3ee;
+  --slate-950: #151c22;
+  --slate-900: #1e2830;
+  --slate-800: #2b3742;
+  --line: #e2ddd4;
+  --line-strong: #cfc7b9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-cedar-600: var(--cedar-600);
+  --color-cedar-700: var(--cedar-700);
+  --color-cedar-400: var(--cedar-400);
+  --color-cedar-50: var(--cedar-50);
+  --color-pine-700: var(--pine-700);
+  --color-pine-50: var(--pine-50);
+  --color-slate-950: var(--slate-950);
+  --color-slate-900: var(--slate-900);
+  --color-slate-800: var(--slate-800);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cedar-600);
+  outline-offset: 2px;
+}
+
+/* Safe spacing on mobile for the fixed Call / Text bottom bar */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 4.5rem;
+  }
 }
