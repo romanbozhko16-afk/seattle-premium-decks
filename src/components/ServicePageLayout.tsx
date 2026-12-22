@@ -6,6 +6,7 @@ import { buildBreadcrumbSchema, buildServiceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { EstimateForm } from "@/components/EstimateForm";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import {
   ArrowRightIcon,
   MessageIcon,
@@ -32,12 +33,12 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         ])}
       />
 
-      {/* Editorial Warm Stone Header */}
-      <section className="border-b border-line-strong/80 bg-canvas">
+      {/* Clean Editorial Header */}
+      <section className="border-b border-line bg-canvas">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
+            className="mb-5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
           >
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -58,13 +59,10 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
 
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-cedar-700">
-                {siteConfig.serviceAreaLabel} / WA Lic #{siteConfig.license.number}
-              </p>
-              <h1 className="font-heading text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[2.75rem]">
+              <h1 className="font-heading text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-ink sm:text-[2.75rem]">
                 {service.h1}
               </h1>
-              <p className="max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-[17px]">
+              <p className="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
                 {service.subtitle}
               </p>
 
@@ -81,7 +79,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                   className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-slate-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
                 >
                   <MessageIcon className="h-4 w-4 text-cedar-400" />
-                  <span>Text a Photo for Estimate</span>
+                  <span>Text a Photo</span>
                 </a>
               </div>
             </div>
@@ -92,8 +90,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                 filename={service.imageFilename}
                 alt={service.imageAlt}
                 hasImage={imageExists}
-                label={siteConfig.serviceAreaLabel}
-                subtitle="Recommended: 1400 x 1000 px landscape photo"
+                label="Seattle, WA"
                 aspectClassName="aspect-[14/10]"
                 variant="hero"
                 priority
@@ -103,11 +100,11 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
         </div>
       </section>
 
-      {/* Main Content + Quote Sidebar */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
+      {/* Main Content + Compact Quote Sidebar */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-14 lg:col-span-7">
-            <div className="space-y-4">
+          <div className="space-y-12 lg:col-span-7">
+            <div className="space-y-3">
               <h2 className="font-heading text-2xl font-semibold text-ink sm:text-3xl">
                 {service.includedTitle}
               </h2>
@@ -116,10 +113,9 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
               </p>
             </div>
 
-            {/* Ruled 2x2 Architectural Spec Grid (No floating SaaS cards) */}
-            <div className="grid gap-x-8 gap-y-7 border-t border-line-strong pt-7 sm:grid-cols-2">
+            <div className="grid gap-x-8 gap-y-6 border-t border-line pt-6 sm:grid-cols-2">
               {service.includedItems.map((item, idx) => (
-                <div key={item.title} className="space-y-2">
+                <div key={item.title} className="space-y-1.5">
                   <span className="font-mono text-[11px] text-cedar-600">
                     0{idx + 1}
                   </span>
@@ -133,12 +129,11 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
               ))}
             </div>
 
-            {/* Seattle-Specific Standards (Left Accent Rule Block) */}
-            <div className="border-y border-line-strong bg-surface-muted/60 px-6 py-7 sm:px-8">
+            <div className="border-t border-line pt-8">
               <h2 className="font-heading text-xl font-semibold text-ink sm:text-2xl">
                 {service.seattleSpecificTitle}
               </h2>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-4 space-y-2.5">
                 {service.seattleSpecificPoints.map((point) => (
                   <li
                     key={point}
@@ -146,7 +141,7 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-cedar-600"
+                      className="mt-2 h-1 w-1 shrink-0 bg-cedar-600"
                     />
                     <span>{point}</span>
                   </li>
@@ -154,43 +149,20 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
               </ul>
             </div>
 
-            {/* Materials & Hardware Ruled List (Zero pill-tag clouds) */}
-            <div>
+            <div className="border-t border-line pt-8">
               <h2 className="font-heading text-xl font-semibold text-ink sm:text-2xl">
-                Materials &amp; Hardware Specified
+                Materials &amp; Hardware
               </h2>
-              <ul className="mt-4 divide-y divide-line border-y border-line-strong">
-                {service.materialsUsed.map((material, idx) => (
-                  <li
-                    key={material}
-                    className="flex items-baseline gap-4 py-3 text-sm text-ink"
-                  >
-                    <span className="font-mono text-[11px] text-ink-muted">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-medium">{material}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                {service.materialsUsed.join(" · ")}
+              </p>
             </div>
 
-            {/* Service FAQs */}
             <div>
-              <h2 className="font-heading text-xl font-semibold text-ink sm:text-2xl">
-                Common Questions About This Service
+              <h2 className="mb-4 font-heading text-xl font-semibold text-ink sm:text-2xl">
+                Questions
               </h2>
-              <div className="mt-4 divide-y divide-line border-y border-line-strong">
-                {service.faqs.map((faq) => (
-                  <div key={faq.question} className="py-5">
-                    <h3 className="font-heading text-base font-semibold text-ink">
-                      {faq.question}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                      {faq.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <FaqAccordion items={service.faqs} />
             </div>
           </div>
 
@@ -199,11 +171,10 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
             <div className="space-y-8">
               <div className="border border-line-strong bg-surface p-6">
                 <h2 className="font-heading text-2xl font-semibold text-ink">
-                  Get a Free Written Quote
+                  Free Written Quote
                 </h2>
-                <p className="mt-1.5 text-sm text-ink-secondary">
-                  Serving Seattle, WA only. {siteConfig.ownerName} inspects your site
-                  and provides a written, itemized scope.
+                <p className="mt-1 text-sm text-ink-secondary">
+                  Serving Seattle, WA &middot; WA #{siteConfig.license.number}
                 </p>
                 <div className="mt-5">
                   <EstimateForm
@@ -222,16 +193,16 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                 </div>
               </div>
 
-              <div className="border-t border-line-strong pt-5">
-                <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-muted">
-                  Other Seattle Deck Services
+              <div className="border-t border-line pt-5">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                  Other Services
                 </h3>
-                <ul className="mt-3 divide-y divide-line border-b border-line">
+                <ul className="mt-3 divide-y divide-line">
                   {otherServices.map((other) => (
                     <li key={other.slug}>
                       <Link
                         href={other.href}
-                        className="flex items-center justify-between py-3 text-sm font-medium text-ink transition-colors hover:text-cedar-600"
+                        className="flex items-center justify-between py-2.5 text-sm font-medium text-ink hover:text-cedar-600"
                       >
                         <span>{other.title}</span>
                         <ArrowRightIcon className="h-4 w-4 text-ink-muted" />

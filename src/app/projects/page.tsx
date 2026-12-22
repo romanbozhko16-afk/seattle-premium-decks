@@ -32,65 +32,58 @@ export default function ProjectsPage() {
         ])}
       />
 
-      <section className="border-b border-line-strong/80 bg-canvas">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
-          >
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link href="/" className="hover:text-ink">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li className="text-ink">Projects</li>
-            </ol>
-          </nav>
+      <section className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6 lg:px-8 lg:pt-16">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted"
+        >
+          <ol className="flex items-center gap-2">
+            <li>
+              <Link href="/" className="hover:text-ink">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li className="text-ink">Projects</li>
+          </ol>
+        </nav>
 
-          <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.75rem]">
-            Seattle Deck Projects &amp; Recent Builds
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-secondary">
-            Filter by composite decks, Western Red Cedar builds, or stair and
-            railing upgrades across Seattle neighborhoods.
-          </p>
-        </div>
+        <h1 className="font-heading text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-[2.75rem]">
+          Seattle Deck Projects
+        </h1>
+        <p className="mt-2 max-w-xl text-base text-ink-secondary">
+          Composite builds, Western Red Cedar decks, and stair or railing upgrades
+          across Seattle.
+        </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 pb-16 pt-4 sm:px-6 lg:px-8">
         <ProjectsGallery projects={projects} />
 
-        {/* Bottom Architectural CTA Band */}
-        <div className="mt-16 border-t border-line-strong pt-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <h2 className="font-heading text-2xl font-semibold text-ink sm:text-3xl">
-                Planning a Similar Deck in Seattle?
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                Text a couple of photos of your yard or current deck and let us know
-                which build above matches what you have in mind. We provide free
-                on-site estimates with written, itemized scopes.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={siteConfig.phoneHref}
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
-              >
-                <PhoneIcon className="h-4 w-4" />
-                <span>Call {siteConfig.phoneDisplay}</span>
-              </a>
-              <a
-                href={siteConfig.smsHref}
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
-              >
-                <MessageIcon className="h-4 w-4 text-cedar-600" />
-                <span>Text Us a Photo</span>
-              </a>
-            </div>
+        <div className="mt-16 flex flex-col justify-between gap-6 border-t border-line pt-10 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-heading text-2xl font-semibold text-ink">
+              Want a quote on a similar build?
+            </h2>
+            <p className="mt-1 text-sm text-ink-secondary">
+              Free on-site estimates anywhere in Seattle, WA.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={siteConfig.phoneHref}
+              className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700"
+            >
+              <PhoneIcon className="h-4 w-4" />
+              <span>Call {siteConfig.phoneDisplay}</span>
+            </a>
+            <a
+              href={siteConfig.smsHref}
+              className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-line-strong bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            >
+              <MessageIcon className="h-4 w-4 text-cedar-600" />
+              <span>Text Us a Photo</span>
+            </a>
           </div>
         </div>
       </section>

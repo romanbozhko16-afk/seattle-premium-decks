@@ -17,30 +17,22 @@ export function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line-strong/80 bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 text-left sm:gap-3"
+          className="flex min-w-0 items-center gap-2.5 text-left"
           onClick={() => setMenuOpen(false)}
         >
-          <BrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
-          <div className="min-w-0 leading-tight">
-            <span className="block truncate font-heading text-[16px] font-semibold tracking-tight text-ink sm:text-[18px]">
-              {siteConfig.businessName}
-            </span>
-            <span className="block truncate font-mono text-[10px] uppercase tracking-[0.01em] text-ink-muted sm:text-[10.5px] sm:tracking-[0.04em]">
-              <span className="sm:hidden">Seattle / #{siteConfig.license.number}</span>
-              <span className="hidden sm:inline">
-                {siteConfig.serviceAreaLabel} / WA #{siteConfig.license.number}
-              </span>
-            </span>
-          </div>
+          <BrandMark className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
+          <span className="truncate font-heading text-[16px] font-semibold tracking-tight text-ink sm:text-[18px]">
+            {siteConfig.businessName}
+          </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
           {siteConfig.navigation.map((item) => {
             const isActive =
               item.href !== "/#services" &&
@@ -49,10 +41,8 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[13.5px] font-medium tracking-[0.01em] transition-colors ${
-                  isActive
-                    ? "text-cedar-600 underline decoration-cedar-600 underline-offset-8"
-                    : "text-ink-secondary hover:text-ink"
+                className={`text-sm font-medium transition-colors ${
+                  isActive ? "text-cedar-600" : "text-ink-secondary hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -62,17 +52,17 @@ export function Header() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           <a
             href={siteConfig.phoneHref}
-            className="inline-flex h-10 items-center gap-2 border border-line-strong bg-surface px-3.5 text-[13.5px] font-semibold text-ink transition-colors hover:border-ink"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-cedar-600"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-cedar-600" />
             <span>{siteConfig.phoneDisplay}</span>
           </a>
           <Link
             href="/contact"
-            className="inline-flex h-10 items-center justify-center rounded-[2px] bg-cedar-600 px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-cedar-700"
+            className="inline-flex h-10 items-center justify-center rounded-[2px] bg-slate-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-cedar-600"
           >
             Free Estimate
           </Link>
@@ -112,44 +102,40 @@ export function Header() {
           className="border-t border-line bg-surface px-4 pb-5 pt-3 shadow-md md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
-            <p className="px-2 pb-1.5 pt-1 font-mono text-[10.5px] uppercase tracking-wider text-ink-muted">
-              Deck Services
-            </p>
             {siteConfig.services.map((service) => (
               <Link
                 key={service.slug}
                 href={service.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-t border-line/70 px-2 py-2.5 text-sm font-medium text-ink hover:bg-canvas"
+                className="border-b border-line/70 px-1 py-2.5 text-sm font-medium text-ink"
               >
                 {service.title}
               </Link>
             ))}
-            <div className="my-2 border-t border-line-strong" />
             <Link
               href="/projects"
               onClick={() => setMenuOpen(false)}
-              className="px-2 py-2.5 text-sm font-medium text-ink hover:bg-canvas"
+              className="border-b border-line/70 px-1 py-2.5 text-sm font-medium text-ink"
             >
-              Completed Projects
+              Projects
             </Link>
             <Link
               href="/about"
               onClick={() => setMenuOpen(false)}
-              className="border-t border-line/70 px-2 py-2.5 text-sm font-medium text-ink hover:bg-canvas"
+              className="border-b border-line/70 px-1 py-2.5 text-sm font-medium text-ink"
             >
-              About {siteConfig.ownerName} &amp; Standards
+              About
             </Link>
             <Link
               href="/contact"
               onClick={() => setMenuOpen(false)}
-              className="border-t border-line/70 px-2 py-2.5 text-sm font-medium text-ink hover:bg-canvas"
+              className="px-1 py-2.5 text-sm font-medium text-ink"
             >
-              Request a Free Estimate
+              Free Estimate
             </Link>
           </nav>
 
-          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4">
+          <div className="mt-4 grid grid-cols-2 gap-2">
             <a
               href={siteConfig.phoneHref}
               className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[2px] bg-slate-950 px-3 text-[13px] font-semibold text-white"

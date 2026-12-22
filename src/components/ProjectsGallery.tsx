@@ -28,11 +28,11 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
 
   return (
     <div>
-      {/* Architectural Underline Filter Bar */}
+      {/* Clean Underline Filter Tabs */}
       <div
         role="tablist"
         aria-label="Filter projects by type"
-        className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line-strong"
+        className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line"
       >
         {FILTER_OPTIONS.map((option) => {
           const count =
@@ -48,21 +48,21 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveFilter(option)}
-              className={`-mb-px inline-flex items-baseline gap-2 border-b-2 pb-3 pt-1 text-sm font-semibold transition-colors ${
+              className={`-mb-px inline-flex items-baseline gap-1.5 border-b-2 pb-3 pt-1 text-sm font-semibold transition-colors ${
                 isSelected
                   ? "border-cedar-600 text-ink"
                   : "border-transparent text-ink-muted hover:text-ink"
               }`}
             >
               <span>{option}</span>
-              <span className="font-mono text-[11px] opacity-75">({count})</span>
+              <span className="font-mono text-[11px] opacity-70">({count})</span>
             </button>
           );
         })}
       </div>
 
-      {/* Frameless Architectural Project Grid */}
-      <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+      {/* Visual-First Gallery Grid */}
+      <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
         {visibleProjects.map((project) => (
           <article key={project.id} className="group flex flex-col">
             <ProjectPhotoSlot
@@ -70,42 +70,20 @@ export function ProjectsGallery({ projects }: ProjectsGalleryProps) {
               filename={project.imageFilename}
               alt={project.imageAlt}
               hasImage={project.hasImage}
-              label={`${project.neighborhood}, Seattle`}
-              subtitle={`${project.category} / ${project.size}`}
+              label={project.neighborhood}
               sizes="(max-width: 768px) 100vw, 50vw"
             />
-            <div className="mt-4 flex flex-1 flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
-                <span>{project.neighborhood}, Seattle</span>
-                <span>
-                  {project.category} / {project.size}
-                </span>
-              </div>
-
-              <h2 className="mt-2 font-heading text-xl font-semibold text-ink sm:text-2xl">
+            <div className="mt-4">
+              <h2 className="font-heading text-xl font-semibold text-ink">
                 {project.title}
               </h2>
               <p className="mt-1 text-xs font-medium text-cedar-700">
-                {project.material}
+                {project.neighborhood} &middot; {project.material} &middot;{" "}
+                {project.size}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                 {project.scope}
               </p>
-
-              <ul className="mt-4 space-y-1.5 border-t border-line pt-4">
-                {project.details.map((detail) => (
-                  <li
-                    key={detail}
-                    className="flex items-start gap-2.5 text-sm text-ink-secondary"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1 w-1 shrink-0 bg-cedar-600"
-                    />
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </article>
         ))}
