@@ -1,23 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
+import { buildPageMetadata } from "@/lib/metadata";
 import { buildBreadcrumbSchema, buildContactPageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { EstimateForm } from "@/components/EstimateForm";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Free Deck Estimate in Seattle, WA | Contact",
   description:
     "Request a free on-site deck estimate in Seattle, WA. Call or text (206) 350-2525, attach backyard photos, and receive a written, itemized scope from WA Lic #SEATTPD749L2.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact Seattle Premium Decks | Free Seattle Deck Estimate",
-    description:
-      "Call or text (206) 350-2525 or send project details online for a free on-site deck estimate anywhere in Seattle, WA.",
-    url: "/contact",
-  },
-};
+  path: "/contact",
+  ogTitle: "Contact Seattle Premium Decks | Free Seattle Deck Estimate",
+  ogDescription:
+    "Call or text (206) 350-2525 or send project details online for a free on-site deck estimate anywhere in Seattle, WA.",
+});
 
 export default function ContactPage() {
   return (
@@ -82,6 +79,19 @@ export default function ContactPage() {
 
             <dl className="divide-y divide-line border-y border-line text-sm">
               <div className="flex justify-between gap-4 py-3">
+                <dt className="text-xs font-semibold text-ink-muted">Office</dt>
+                <dd className="text-right">
+                  <a
+                    href={siteConfig.address.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-ink underline decoration-line-strong underline-offset-4 hover:text-cedar-600"
+                  >
+                    {siteConfig.address.full}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4 py-3">
                 <dt className="text-xs font-semibold text-ink-muted">Email</dt>
                 <dd>
                   <a
@@ -111,7 +121,7 @@ export default function ContactPage() {
 
           <div className="lg:col-span-7">
             <div className="rounded-lg border border-line bg-surface-muted/50 p-6 sm:p-8">
-              <EstimateForm idPrefix="contact-estimate" minimal />
+              <EstimateForm idPrefix="contact-estimate" />
             </div>
           </div>
         </div>

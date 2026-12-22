@@ -5,7 +5,7 @@
 ## Business Details
 - **Business Name:** Seattle Premium Decks
 - **Owner:** Konstantin
-- **Business Type:** Service Area Business (SAB) based in Seattle, WA
+- **Office Address:** 1420 5th Ave, Suite 2200, Seattle, WA 98101
 - **Service Area:** Seattle, WA (Ballard, West Seattle, Queen Anne, Capitol Hill, Fremont, Wallingford, Magnolia, Ravenna, Green Lake, Madison Park, Beacon Hill, Columbia City)
 - **Phone (Call or Text):** (206) 350-2525 (`tel:+12063502525`)
 - **Email:** seattlepremiumdecks@gmail.com

@@ -70,10 +70,18 @@ export function buildLocalBusinessSchema() {
     ],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Seattle",
-      addressRegion: "WA",
-      addressCountry: "US",
+      streetAddress: siteConfig.address.street,
+      addressLocality: siteConfig.address.city,
+      addressRegion: siteConfig.address.state,
+      postalCode: siteConfig.address.postalCode,
+      addressCountry: siteConfig.address.country,
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: siteConfig.address.geo.latitude,
+      longitude: siteConfig.address.geo.longitude,
+    },
+    hasMap: siteConfig.address.mapsUrl,
     identifier: {
       "@type": "PropertyValue",
       name: "Washington State Contractor License",

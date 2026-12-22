@@ -208,18 +208,6 @@ h3 {
   animation-duration: 1.3s;
 }
 
-/* Light-surface CTA variant (deep cedar beam on white buttons) */
-.cta-heartbeat-light::before {
-  background: conic-gradient(
-    from var(--cta-angle),
-    transparent 0deg 225deg,
-    rgba(184, 79, 30, 0.35) 275deg,
-    #b84f1e 325deg,
-    #f2a359 348deg,
-    transparent 360deg
-  );
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cta-heartbeat,
   .cta-heartbeat::before {

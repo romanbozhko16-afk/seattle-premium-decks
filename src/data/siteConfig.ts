@@ -42,6 +42,21 @@ export const siteConfig = {
   state: "WA",
   country: "US",
 
+  address: {
+    street: "1420 5th Ave, Suite 2200",
+    city: "Seattle",
+    state: "WA",
+    postalCode: "98101",
+    country: "US",
+    full: "1420 5th Ave, Suite 2200, Seattle, WA 98101",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Seattle+Premium+Decks+1420+5th+Ave+Suite+2200+Seattle+WA+98101",
+    geo: {
+      latitude: 47.6104,
+      longitude: -122.3341,
+    },
+  },
+
   phoneDisplay: "(206) 350-2525",
   phoneHref: "tel:+12063502525",
   smsHref: "sms:+12063502525?&body=Hi%20Konstantin%2C%20I%27d%20like%20a%20deck%20estimate%20in%20Seattle.",

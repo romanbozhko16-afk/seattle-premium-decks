@@ -23,6 +23,16 @@ export function Footer() {
                 {siteConfig.email}
               </a>
             </p>
+            <p className="text-xs text-[#9AA5A0]">
+              <a
+                href={siteConfig.address.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white"
+              >
+                {siteConfig.address.full}
+              </a>
+            </p>
             <p className="text-xs text-[#8D9893]">
               {siteConfig.serviceAreaLabel} &middot; WA #{siteConfig.license.number} (
               {siteConfig.license.status})

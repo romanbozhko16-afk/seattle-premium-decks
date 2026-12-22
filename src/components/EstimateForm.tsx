@@ -7,14 +7,12 @@ import {
   CameraIcon,
   CheckCircleIcon,
   MessageIcon,
-  PhoneIcon,
 } from "@/components/Icons";
 
 interface EstimateFormProps {
   defaultProjectType?: string;
   idPrefix?: string;
   compact?: boolean;
-  minimal?: boolean;
 }
 
 const PROJECT_TYPES = [
@@ -29,8 +27,7 @@ const PROJECT_TYPES = [
 interface FormValues {
   name: string;
   phone: string;
-  email: string;
-  neighborhood: string;
+  address: string;
   projectType: string;
   details: string;
 }
@@ -39,13 +36,11 @@ export function EstimateForm({
   defaultProjectType = PROJECT_TYPES[0],
   idPrefix = "estimate",
   compact = false,
-  minimal = false,
 }: EstimateFormProps) {
   const [values, setValues] = useState<FormValues>({
     name: "",
     phone: "",
-    email: "",
-    neighborhood: "",
+    address: "",
     projectType: defaultProjectType,
     details: "",
   });
@@ -79,15 +74,8 @@ export function EstimateForm({
     if (digits.length < 10) {
       nextErrors.phone = "Please enter a valid 10-digit phone number.";
     }
-    if (!values.neighborhood.trim()) {
-      nextErrors.neighborhood = "Please enter your address.";
-    }
-    if (
-      !minimal &&
-      values.email.trim() &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())
-    ) {
-      nextErrors.email = "Please enter a valid email address or leave it blank.";
+    if (!values.address.trim()) {
+      nextErrors.address = "Please enter your address.";
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -98,8 +86,7 @@ export function EstimateForm({
       `Free Estimate Request (${values.projectType})`,
       `Name: ${values.name.trim()}`,
       `Phone: ${values.phone.trim()}`,
-      values.email.trim() ? `Email: ${values.email.trim()}` : null,
-      `Address: ${values.neighborhood.trim()}`,
+      `Address: ${values.address.trim()}`,
       values.details.trim() ? `Details: ${values.details.trim()}` : null,
       files.length > 0
         ? `Photos: ${files.map((f) => f.name).join(", ")}`
@@ -134,13 +121,10 @@ export function EstimateForm({
       ) {
         formData.append("access_key", siteConfig.formConfig.web3formsAccessKey);
       }
-      formData.append("subject", `Free Estimate: ${values.neighborhood.trim()}`);
+      formData.append("subject", `Free Estimate: ${values.address.trim()}`);
       formData.append("name", values.name.trim());
       formData.append("phone", values.phone.trim());
-      if (values.email.trim()) {
-        formData.append("email", values.email.trim());
-      }
-      formData.append("address", values.neighborhood.trim());
+      formData.append("address", values.address.trim());
       formData.append("project_type", values.projectType);
       formData.append("details", values.details.trim());
       files.forEach((file) => {
@@ -174,7 +158,7 @@ export function EstimateForm({
     const summaryText = buildSummaryMessage();
     const smsDirectHref = `sms:+12063502525?&body=${encodeURIComponent(summaryText)}`;
     const mailtoDirectHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-      `Deck Estimate Request - ${values.neighborhood.trim()}`
+      `Free Estimate Request - ${values.address.trim()}`
     )}&body=${encodeURIComponent(summaryText)}`;
 
     return (
@@ -291,88 +275,36 @@ export function EstimateForm({
       <div className={`grid gap-3.5 ${compact ? "grid-cols-1" : "sm:grid-cols-2"}`}>
         <div>
           <label
-            htmlFor={`${idPrefix}-neighborhood`}
+            htmlFor={`${idPrefix}-address`}
             className="mb-1 block text-xs font-semibold text-ink-secondary"
           >
             Address <span className="text-cedar-600">*</span>
           </label>
           <input
-            id={`${idPrefix}-neighborhood`}
-            name="neighborhood"
+            id={`${idPrefix}-address`}
+            name="address"
             type="text"
             required
             autoComplete="street-address"
-            value={values.neighborhood}
+            value={values.address}
             onChange={handleChange}
             placeholder="Your Seattle address"
-            aria-invalid={Boolean(errors.neighborhood)}
+            aria-invalid={Boolean(errors.address)}
             aria-describedby={
-              errors.neighborhood ? `${idPrefix}-neighborhood-error` : undefined
+              errors.address ? `${idPrefix}-address-error` : undefined
             }
             className={inputClass}
           />
-          {errors.neighborhood && (
+          {errors.address && (
             <p
-              id={`${idPrefix}-neighborhood-error`}
+              id={`${idPrefix}-address-error`}
               className="mt-1 text-xs text-red-700"
             >
-              {errors.neighborhood}
+              {errors.address}
             </p>
           )}
         </div>
 
-        {minimal ? (
-          <div>
-            <label
-              htmlFor={`${idPrefix}-projectType`}
-              className="mb-1 block text-xs font-semibold text-ink-secondary"
-            >
-              Project
-            </label>
-            <select
-              id={`${idPrefix}-projectType`}
-              name="projectType"
-              value={values.projectType}
-              onChange={handleChange}
-              className={inputClass}
-            >
-              {PROJECT_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : (
-          <div>
-            <label
-              htmlFor={`${idPrefix}-email`}
-              className="mb-1 block text-xs font-semibold text-ink-secondary"
-            >
-              Email <span className="font-normal text-ink-muted">(optional)</span>
-            </label>
-            <input
-              id={`${idPrefix}-email`}
-              name="email"
-              type="email"
-              autoComplete="email"
-              value={values.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? `${idPrefix}-email-error` : undefined}
-              className={inputClass}
-            />
-            {errors.email && (
-              <p id={`${idPrefix}-email-error`} className="mt-1 text-xs text-red-700">
-                {errors.email}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-
-      {!minimal && (
         <div>
           <label
             htmlFor={`${idPrefix}-projectType`}
@@ -394,7 +326,7 @@ export function EstimateForm({
             ))}
           </select>
         </div>
-      )}
+      </div>
 
       <div>
         <label
@@ -443,31 +375,15 @@ export function EstimateForm({
         </p>
       )}
 
-      <div
-        className={`flex flex-col gap-3 pt-1 ${
-          compact || minimal ? "" : "sm:flex-row sm:items-center"
-        }`}
-      >
+      <div className="pt-1">
         <button
           type="submit"
           disabled={status === "submitting"}
           data-cta="estimate-submit"
-          className={`cta-heartbeat inline-flex h-12 items-center justify-center whitespace-nowrap rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700 disabled:opacity-60 ${
-            compact || minimal ? "w-full" : "sm:flex-1"
-          }`}
+          className="cta-heartbeat inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-md bg-cedar-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-cedar-700 disabled:opacity-60"
         >
           {status === "submitting" ? "Sending..." : "Free Estimate"}
         </button>
-        {!minimal && (
-          <a
-            href={siteConfig.phoneHref}
-            data-cta="call-form"
-            className="cta-heartbeat cta-heartbeat-light inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-ink"
-          >
-            <PhoneIcon className="h-4 w-4 text-cedar-600" />
-            <span>{siteConfig.phoneDisplay}</span>
-          </a>
-        )}
       </div>
     </form>
   );

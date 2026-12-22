@@ -201,14 +201,23 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <p className="text-xs text-ink-muted">
-                Serving Seattle, WA &middot; WA #{siteConfig.license.number}
+              <p className="text-xs leading-relaxed text-ink-muted">
+                <a
+                  href={siteConfig.address.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-ink"
+                >
+                  {siteConfig.address.full}
+                </a>
+                <br />
+                {siteConfig.serviceAreaLabel} &middot; WA #{siteConfig.license.number}
               </p>
             </div>
 
             <div className="lg:col-span-7">
               <div className="rounded-lg border border-line bg-surface-muted/50 p-5 sm:p-6">
-                <EstimateForm idPrefix="home-estimate" minimal />
+                <EstimateForm idPrefix="home-estimate" />
               </div>
             </div>
           </div>

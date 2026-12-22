@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
+import { buildPageMetadata } from "@/lib/metadata";
 import { getProjectsWithAvailability } from "@/lib/media";
 import {
   buildBreadcrumbSchema,
@@ -10,18 +10,17 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProjectsGallery } from "@/components/ProjectsGallery";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "Seattle Deck Projects Gallery | Composite, Cedar & Railings",
   description:
     "Browse completed Seattle deck projects by Seattle Premium Decks: composite decks, Western Red Cedar builds, resurfacing, stairs, and aluminum or cable railings.",
-  alternates: { canonical: "/projects" },
-  openGraph: {
-    title: "Seattle Deck Projects Gallery | Seattle Premium Decks",
-    description:
-      "Composite builds, Western Red Cedar decks, resurfacing, and railing upgrades across Ballard, West Seattle, Wallingford, Queen Anne, and Ravenna.",
-    url: "/projects",
-  },
-};
+  path: "/projects",
+  ogTitle: "Seattle Deck Projects Gallery | Seattle Premium Decks",
+  ogDescription:
+    "Composite builds, Western Red Cedar decks, resurfacing, and railing upgrades across Ballard, West Seattle, Wallingford, Queen Anne, and Ravenna.",
+  imageFilename: "project-1-composite-ballard.jpg",
+  imageAlt: "Elevated composite deck with black aluminum railings in Ballard, Seattle",
+});
 
 export default function ProjectsPage() {
   const projects = getProjectsWithAvailability();

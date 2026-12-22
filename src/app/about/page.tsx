@@ -1,25 +1,24 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { ABOUT_IMAGE } from "@/data/projects";
+import { buildPageMetadata } from "@/lib/metadata";
 import { getProjectImageSrc, hasProjectImage } from "@/lib/media";
 import { buildAboutPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: "About Konstantin & Build Standards | WA Lic #SEATTPD749L2",
   description:
     "Meet Konstantin and Seattle Premium Decks. Licensed, bonded, and insured Seattle deck builder (#SEATTPD749L2) rated 5.0 stars on Google and Thumbtack.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About Seattle Premium Decks | Local Seattle Deck Builder",
-    description:
-      "Locally owned Seattle deck contractor focused on solid framing, moisture protection, and honest written estimates. WA License #SEATTPD749L2.",
-    url: "/about",
-  },
-};
+  path: "/about",
+  ogTitle: "About Seattle Premium Decks | Local Seattle Deck Builder",
+  ogDescription:
+    "Locally owned Seattle deck contractor focused on solid framing, moisture protection, and honest written estimates. WA License #SEATTPD749L2.",
+  imageFilename: ABOUT_IMAGE.filename,
+  imageAlt: ABOUT_IMAGE.alt,
+});
 
 const STANDARDS = [
   {
@@ -111,14 +110,21 @@ export default function AboutPage() {
 
               <div className="rounded-lg border border-line bg-surface-muted/50 p-4">
                 <p className="text-xs font-semibold text-ink-muted">
-                  Verified Ratings
+                  Seattle Office &amp; Ratings
                 </p>
                 <p className="mt-1 font-heading text-base font-bold text-ink">
                   5.0 Google ({siteConfig.ratings.google.count}) &middot; 5.0
                   Thumbtack ({siteConfig.ratings.thumbtack.count})
                 </p>
                 <p className="mt-1 text-xs text-ink-muted">
-                  {siteConfig.license.status}
+                  <a
+                    href={siteConfig.address.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-ink"
+                  >
+                    {siteConfig.address.full}
+                  </a>
                 </p>
               </div>
             </div>

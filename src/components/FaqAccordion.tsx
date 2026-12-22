@@ -18,7 +18,7 @@ export function FaqAccordion({
           <span>Seattle Deck FAQ</span>
           <span
             aria-hidden="true"
-            className="shrink-0 font-mono text-sm transition-transform duration-150 group-open:rotate-45"
+            className="shrink-0 text-base leading-none transition-transform duration-150 group-open:rotate-45"
           >
             +
           </span>
@@ -45,7 +45,7 @@ export function FaqAccordion({
             <span>{faq.question}</span>
             <span
               aria-hidden="true"
-              className="shrink-0 font-mono text-base font-normal text-ink-muted transition-transform duration-150 group-open:rotate-45"
+              className="shrink-0 text-base font-normal leading-none text-ink-muted transition-transform duration-150 group-open:rotate-45"
             >
               +
             </span>

@@ -211,7 +211,6 @@ export function ServicePageLayout({ service }: ServicePageLayoutProps) {
                     }
                     idPrefix={`svc-${service.slug}`}
                     compact
-                    minimal
                   />
                 </div>
               </div>

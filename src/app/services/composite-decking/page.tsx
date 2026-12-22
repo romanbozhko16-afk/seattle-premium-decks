@@ -1,19 +1,16 @@
-import type { Metadata } from "next";
 import { servicePages } from "@/data/services";
+import { buildPageMetadata } from "@/lib/metadata";
 import { ServicePageLayout } from "@/components/ServicePageLayout";
 
 const service = servicePages["composite-decking"];
 
-export const metadata: Metadata = {
+export const metadata = buildPageMetadata({
   title: service.metaTitle,
   description: service.metaDescription,
-  alternates: { canonical: service.href },
-  openGraph: {
-    title: service.metaTitle,
-    description: service.metaDescription,
-    url: service.href,
-  },
-};
+  path: service.href,
+  imageFilename: service.imageFilename,
+  imageAlt: service.imageAlt,
+});
 
 export default function CompositeDeckingPage() {
   return <ServicePageLayout service={service} />;
