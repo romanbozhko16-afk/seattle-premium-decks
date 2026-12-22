@@ -64,12 +64,12 @@ export default function HomePage() {
             priority
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[62%_center] sm:object-center"
           />
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/68 to-black/35 sm:from-black/80 sm:via-black/48 sm:to-black/15"
+          className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/60 to-black/28 sm:from-black/78 sm:via-black/44 sm:to-black/10"
         />
 
         <div className="relative z-10 mx-auto flex min-h-[500px] max-w-6xl items-center px-4 py-16 sm:px-6 lg:min-h-[560px] lg:px-8">

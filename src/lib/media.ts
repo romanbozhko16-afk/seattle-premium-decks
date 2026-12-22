@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { projectsData, type ProjectItem } from "@/data/projects";
@@ -29,6 +30,19 @@ function resolveBestFilename(filename: string): string | null {
   return null;
 }
 
+function getFileVersionHash(resolvedFilename: string): string | null {
+  const filePath = path.join(
+    process.cwd(),
+    "public",
+    "images",
+    "projects",
+    resolvedFilename
+  );
+  if (!fs.existsSync(filePath)) return null;
+  const buf = fs.readFileSync(filePath);
+  return crypto.createHash("sha1").update(buf).digest("hex").slice(0, 8);
+}
+
 export function hasProjectImage(filename: string): boolean {
   return resolveBestFilename(filename) !== null;
 }
@@ -36,7 +50,9 @@ export function hasProjectImage(filename: string): boolean {
 export function getProjectImageSrc(filename: string): string {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const resolved = resolveBestFilename(filename) || filename;
-  return `${basePath}${PROJECTS_PUBLIC_SUBDIR}/${resolved}`;
+  const version = getFileVersionHash(resolved);
+  const query = version ? `?v=${version}` : "";
+  return `${basePath}${PROJECTS_PUBLIC_SUBDIR}/${resolved}${query}`;
 }
 
 export function getProjectsWithAvailability(): ResolvedProject[] {
