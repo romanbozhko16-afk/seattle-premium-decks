@@ -78,7 +78,7 @@ export const siteConfig = {
   ratings: {
     google: {
       score: "5.0",
-      count: 11,
+      count: 12,
       url: "https://www.google.com/maps/search/?api=1&query=Seattle+Premium+Decks+1420+5th+Ave+Suite+2200+Seattle+WA+98101",
     },
     thumbtack: {
