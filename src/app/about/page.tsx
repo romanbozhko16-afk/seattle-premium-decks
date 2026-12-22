@@ -53,7 +53,7 @@ export default function AboutPage() {
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", href: "/" },
-          { name: "About", href: "/about" },
+          { name: "About Us", href: "/about" },
         ])}
       />
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li className="text-ink">About</li>
+            <li className="text-ink">About Us</li>
           </ol>
         </nav>
 

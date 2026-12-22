@@ -122,7 +122,7 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
               className="border-b border-line/70 px-1 py-2.5 text-sm font-medium text-ink"
             >
-              About
+              About Us
             </Link>
             <Link
               href="/contact"

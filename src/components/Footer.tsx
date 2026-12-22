@@ -57,7 +57,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-white">
-                  About
+                  About Us
                 </Link>
               </li>
               <li>
