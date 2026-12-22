@@ -33,6 +33,8 @@ export function ProjectPhotoSlot({
           alt={alt}
           fill
           priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
           sizes={sizes}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />

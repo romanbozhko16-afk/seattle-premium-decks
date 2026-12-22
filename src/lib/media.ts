@@ -9,26 +9,34 @@ export interface ResolvedProject extends ProjectItem {
 
 const PROJECTS_PUBLIC_SUBDIR = "/images/projects";
 
-/**
- * Checks at build/server time whether a real client photo has been dropped into
- * `public/images/projects/<filename>`. If present, the site automatically renders
- * the real photo with zero code edits. If not present yet, a clean styled
- * architectural placeholder card renders without console 404 errors.
- */
+function resolveBestFilename(filename: string): string | null {
+  const dir = path.join(process.cwd(), "public", "images", "projects");
+  const originalPath = path.join(dir, filename);
+  const webpName = filename.replace(/\.(jpe?g|png)$/i, ".webp");
+  const webpPath = path.join(dir, webpName);
+
+  const hasOriginal = fs.existsSync(originalPath);
+  const hasWebp = webpName !== filename && fs.existsSync(webpPath);
+
+  if (hasWebp && hasOriginal) {
+    // If client later drops in a newer JPG, automatically serve it; otherwise serve faster WebP
+    const origMtime = fs.statSync(originalPath).mtimeMs;
+    const webpMtime = fs.statSync(webpPath).mtimeMs;
+    return origMtime > webpMtime + 2000 ? filename : webpName;
+  }
+  if (hasWebp) return webpName;
+  if (hasOriginal) return filename;
+  return null;
+}
+
 export function hasProjectImage(filename: string): boolean {
-  const absolutePath = path.join(
-    process.cwd(),
-    "public",
-    "images",
-    "projects",
-    filename
-  );
-  return fs.existsSync(absolutePath);
+  return resolveBestFilename(filename) !== null;
 }
 
 export function getProjectImageSrc(filename: string): string {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  return `${basePath}${PROJECTS_PUBLIC_SUBDIR}/${filename}`;
+  const resolved = resolveBestFilename(filename) || filename;
+  return `${basePath}${PROJECTS_PUBLIC_SUBDIR}/${resolved}`;
 }
 
 export function getProjectsWithAvailability(): ResolvedProject[] {

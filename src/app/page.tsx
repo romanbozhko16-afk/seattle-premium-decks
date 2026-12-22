@@ -62,6 +62,7 @@ export default function HomePage() {
             alt={HERO_IMAGE.alt}
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -115,7 +116,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. SLIM REVIEWS MARQUEE */}
+      {/* 2. REVIEWS MARQUEE */}
       <ReviewsTicker />
 
       {/* 3. CORE SERVICES */}
@@ -142,7 +143,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. RECENT SEATTLE DECKS */}
-      <section className="bg-surface-muted py-14 lg:py-18">
+      <section className="cv-auto bg-surface-muted py-14 lg:py-18">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 pb-7">
             <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
@@ -180,18 +181,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. FREE ESTIMATE */}
-      <section id="free-estimate" className="bg-white py-14 lg:py-18">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-5">
+      {/* 5. FREE ESTIMATE (Ultra-clean, low-friction booking) */}
+      <section id="free-estimate" className="cv-auto bg-white py-14 lg:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <div className="space-y-5 lg:col-span-5">
               <div>
                 <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
-                  Get a Free Estimate
+                  Free Estimate
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                  Call or text yard photos directly to {siteConfig.ownerName}, or
-                  request a free on-site walkthrough with written pricing.
+                <p className="mt-1.5 text-sm text-ink-secondary">
+                  Call, text yard photos, or book a free walkthrough in Seattle.
                 </p>
               </div>
 
@@ -217,14 +217,13 @@ export default function HomePage() {
               </div>
 
               <p className="text-xs text-ink-muted">
-                Serving Seattle, WA &middot; WA #{siteConfig.license.number} &middot;{" "}
-                {siteConfig.license.status}
+                Serving Seattle, WA &middot; WA #{siteConfig.license.number}
               </p>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-lg border border-line bg-surface-muted/50 p-6 sm:p-8">
-                <EstimateForm idPrefix="home-estimate" />
+              <div className="rounded-lg border border-line bg-surface-muted/50 p-5 sm:p-6">
+                <EstimateForm idPrefix="home-estimate" minimal />
               </div>
             </div>
           </div>

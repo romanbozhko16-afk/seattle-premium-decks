@@ -72,6 +72,11 @@ h3 {
   }
 }
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 /* Slim Reviews Marquee */
 @keyframes spd-marquee {
   0% {
