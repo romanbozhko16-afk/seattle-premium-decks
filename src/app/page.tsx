@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { EstimateForm } from "@/components/EstimateForm";
 import { FaqAccordion, SeattleServiceStrip } from "@/components/FaqAccordion";
+import { ReviewsTicker } from "@/components/ReviewsTicker";
 import {
   ArrowRightIcon,
   MessageIcon,
@@ -75,8 +76,8 @@ export default function HomePage() {
       <JsonLd data={buildFaqSchema(siteConfig.faqs)} />
 
       {/* 1. CLEAN MODERN HERO */}
-      <section className="border-b border-line bg-canvas">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
+      <section className="bg-canvas">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-22">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="space-y-6 lg:col-span-6">
               <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
@@ -135,24 +136,14 @@ export default function HomePage() {
               />
             </div>
           </div>
-
-          {/* Quiet single-row credentials strip */}
-          <div className="mt-12 grid gap-4 border-t border-line pt-6 text-xs sm:grid-cols-2 lg:grid-cols-4">
-            <p className="font-mono text-ink">
-              WA Lic #{siteConfig.license.number}
-            </p>
-            <p className="text-ink-secondary">Licensed, Bonded &amp; Insured in WA</p>
-            <p className="text-ink-secondary">
-              5.0 Google ({siteConfig.ratings.google.count}) &middot; 5.0 Thumbtack (
-              {siteConfig.ratings.thumbtack.count})
-            </p>
-            <p className="text-ink-secondary">Locally Owned &middot; Serving Seattle, WA</p>
-          </div>
         </div>
       </section>
 
-      {/* 2. SERVICES (4 clean, concise rows) */}
-      <section id="services" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      {/* 2. SLIM REVIEWS MARQUEE BAR (Google & Thumbtack 5.0 reviews) */}
+      <ReviewsTicker />
+
+      {/* 3. SERVICES (4 clean rows) */}
+      <section id="services" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-22">
         <div className="flex flex-col justify-between gap-4 pb-8 sm:flex-row sm:items-end">
           <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
             Services
@@ -191,8 +182,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. PROJECTS GALLERY (Visual-first, 2-line captions) */}
-      <section className="border-y border-line bg-surface py-16 lg:py-24">
+      {/* 4. PROJECTS GALLERY (Visual-first, 2-line captions) */}
+      <section className="border-y border-line bg-surface py-16 lg:py-22">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4 pb-8">
             <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
@@ -230,16 +221,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. MATERIALS & BRANDS (Crisp, scannable, full SEO/GEO keywords) */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      {/* 5. MATERIALS & BRANDS */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-22">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
               Materials We Build With
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-              We bring physical composite and cedar samples to your estimate so you
-              can check color and traction in Seattle daylight.
+              We bring physical composite and cedar samples to your walkthrough so
+              you can check color and traction in Seattle daylight.
             </p>
           </div>
 
@@ -258,8 +249,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. PROCESS & PRICING (One concise dark anchor band) */}
-      <section className="bg-slate-950 py-16 text-[#EAE6DE] lg:py-24">
+      {/* 6. PROCESS & PRICING */}
+      <section className="bg-slate-950 py-16 text-[#EAE6DE] lg:py-22">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-8 sm:flex-row sm:items-end">
             <h2 className="font-heading text-3xl font-semibold text-white sm:text-4xl">
@@ -308,102 +299,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. REVIEWS + SEATTLE NEIGHBORHOODS (Light & airy) */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-col justify-between gap-4 pb-8 sm:flex-row sm:items-end">
-          <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
-            5.0 Rated in Seattle
-          </h2>
-          <div className="flex gap-5 font-mono text-xs">
-            <a
-              href={siteConfig.ratings.google.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink underline decoration-line-strong underline-offset-4 hover:text-cedar-600"
-            >
-              Google ({siteConfig.ratings.google.count})
-            </a>
-            <a
-              href={siteConfig.ratings.thumbtack.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink underline decoration-line-strong underline-offset-4 hover:text-cedar-600"
-            >
-              Thumbtack ({siteConfig.ratings.thumbtack.count})
-            </a>
-          </div>
-        </div>
-
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {siteConfig.reviews.map((review) => (
-            <figure
-              key={review.id}
-              className="flex flex-col justify-between border-t border-line-strong pt-5"
-            >
-              <blockquote className="font-heading text-lg leading-snug text-ink">
-                &ldquo;{review.quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-4">
-                <p className="text-sm font-semibold text-ink">{review.author}</p>
-                <p className="font-mono text-[11px] text-ink-muted">
-                  {review.platform} &middot; 5.0
-                </p>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {/* Compact Seattle Neighborhoods + SDCI Strip */}
-        <div className="mt-16 grid gap-6 border-t border-line-strong pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="font-heading text-2xl font-semibold text-ink">
-              Serving Seattle, WA
-            </h2>
-            <p className="mt-1.5 text-xs text-ink-muted">
-              Familiar with Seattle SDCI permits (&gt;18&quot; height &amp; ECA
-              slopes).
-            </p>
-          </div>
-          <div className="lg:col-span-8">
-            <SeattleServiceStrip />
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FAQ (Native HTML <details>: 100% raw HTML for Google/AI, zero visual clutter) */}
-      <section id="faq" className="border-t border-line bg-surface py-16 lg:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
-                Common Questions
-              </h2>
-              <p className="mt-3 text-sm text-ink-secondary">
-                Direct answers on Seattle permits, materials, timelines, and quotes.
-              </p>
-            </div>
-            <div className="lg:col-span-8">
-              <FaqAccordion items={siteConfig.faqs} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. FREE ESTIMATE FORM */}
+      {/* 7. SEATTLE NEIGHBORHOODS + FREE ESTIMATE FORM */}
       <section
         id="free-estimate"
-        className="border-t border-line bg-canvas py-16 lg:py-24"
+        className="bg-canvas py-16 lg:py-22"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
-              <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
-                Get a Free Estimate
-              </h2>
-              <p className="text-sm leading-relaxed text-ink-secondary">
-                Text yard photos for the fastest reply, or send project details here
-                to schedule a free walkthrough with {siteConfig.ownerName}.
-              </p>
+              <div>
+                <h2 className="font-heading text-3xl font-semibold text-ink sm:text-4xl">
+                  Get a Free Estimate
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                  Text yard photos for the fastest reply, or send project details
+                  here to schedule a free walkthrough with {siteConfig.ownerName}.
+                </p>
+              </div>
 
               <div className="space-y-2.5">
                 <a
@@ -424,8 +336,16 @@ export default function HomePage() {
                 </a>
               </div>
 
+              <div className="space-y-2 border-t border-line pt-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                  Serving Seattle, WA &middot; SDCI Permit Ready
+                </p>
+                <SeattleServiceStrip />
+              </div>
+
               <p className="font-mono text-xs text-ink-muted">
-                {siteConfig.email} &middot; WA #{siteConfig.license.number}
+                {siteConfig.email} &middot; WA #{siteConfig.license.number} (
+                {siteConfig.license.status})
               </p>
             </div>
 
@@ -435,6 +355,21 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 8. ULTRA-COMPACT FAQ BAR (All 7 answers in raw HTML + FAQPage JSON-LD, minimal visual footprint) */}
+      <section id="faq" className="border-t border-line bg-surface py-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-3 flex items-baseline justify-between gap-4">
+            <h2 className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-ink-muted">
+              Quick Answers (Seattle Deck FAQ)
+            </h2>
+            <span className="hidden font-mono text-[11px] text-ink-muted sm:inline">
+              Click any question to expand
+            </span>
+          </div>
+          <FaqAccordion items={siteConfig.faqs} compact />
         </div>
       </section>
     </>

@@ -72,3 +72,47 @@ h3 {
     padding-bottom: 4.5rem;
   }
 }
+
+@keyframes spd-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.spd-marquee-wrap {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 24px,
+    black calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 24px,
+    black calc(100% - 24px),
+    transparent
+  );
+}
+
+.spd-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: spd-marquee 38s linear infinite;
+}
+
+.spd-marquee-wrap:hover .spd-marquee-track,
+.spd-marquee-wrap:focus-within .spd-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spd-marquee-track {
+    animation: none;
+  }
+}
+
