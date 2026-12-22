@@ -21,11 +21,11 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2.5 text-left"
+          className="flex min-w-0 items-center gap-3 text-left"
           onClick={() => setMenuOpen(false)}
         >
-          <BrandMark className="h-7 w-7 shrink-0" />
-          <span className="truncate font-heading text-[16px] font-bold tracking-tight text-ink sm:text-[17px]">
+          <BrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <span className="truncate font-heading text-[16px] font-bold tracking-tight text-ink sm:text-[17.5px]">
             {siteConfig.businessName}
           </span>
         </Link>

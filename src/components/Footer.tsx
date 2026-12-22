@@ -9,7 +9,7 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           <div className="space-y-2.5">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <BrandMark className="h-7 w-7 shrink-0" />
+              <BrandMark className="h-8 w-8 shrink-0" />
               <span className="font-heading text-base font-bold text-white">
                 {siteConfig.businessName}
               </span>

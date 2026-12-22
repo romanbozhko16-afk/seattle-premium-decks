@@ -178,21 +178,37 @@ export function CloseIcon(props: IconProps) {
 
 export function BrandMark(props: IconProps) {
   return (
-    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" {...props}>
-      <rect width="36" height="36" rx="8" fill="#182026" />
-      <path
-        d="M7 24.5H29M9 20H27M11 15.5H25"
-        stroke="#C97442"
-        strokeWidth="2.4"
-        strokeLinecap="round"
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" {...props}>
+      <rect width="40" height="40" rx="9" fill="#141A18" />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="38.5"
+        height="38.5"
+        rx="8.25"
+        stroke="#E59356"
+        strokeOpacity="0.32"
+        strokeWidth="1"
       />
+      {/* Craftsman architectural gable & PNW peak */}
       <path
-        d="M12 24.5V29M24 24.5V29M18 11.5L13 15.5H23L18 11.5Z"
-        stroke="#FAF8F5"
-        strokeWidth="2"
+        d="M11 19.2L20 10.6L29 19.2"
+        stroke="#FAF8F4"
+        strokeWidth="2.3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      <path
+        d="M15.8 19.2L20 15.1L24.2 19.2"
+        stroke="#E59356"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Perspective Western Red Cedar deck boards */}
+      <path d="M11.2 22.3H28.8L30 24.4H10L11.2 22.3Z" fill="#EC9652" />
+      <path d="M9.1 26.2H30.9L32.2 28.5H7.8L9.1 26.2Z" fill="#D2692C" />
+      <path d="M7 30.3H33L34 32.4H6L7 30.3Z" fill="#B54B1C" />
     </svg>
   );
 }
