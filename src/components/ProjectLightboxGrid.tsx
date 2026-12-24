@@ -83,8 +83,9 @@ export function ProjectLightboxGrid({
                   {project.title}
                 </h3>
                 <p className="mt-0.5 text-xs text-ink-muted">
-                  {project.neighborhood} &middot; {project.material} &middot;{" "}
-                  {project.size}
+                  {[project.neighborhood, project.material, project.size]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </>
             ) : (
@@ -93,8 +94,9 @@ export function ProjectLightboxGrid({
                   {project.title}
                 </h2>
                 <p className="mt-1 text-xs font-medium text-cedar-700">
-                  {project.neighborhood} &middot; {project.material} &middot;{" "}
-                  {project.size}
+                  {[project.neighborhood, project.material, project.size]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                   {project.scope}
@@ -142,8 +144,15 @@ export function ProjectLightboxGrid({
             <div className="flex flex-col gap-4 border-t border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-cedar-400">
-                  {activeProject.neighborhood}, Seattle &middot;{" "}
-                  {activeProject.material} &middot; {activeProject.size}
+                  {[
+                    activeProject.neighborhood.includes("Seattle")
+                      ? activeProject.neighborhood
+                      : `${activeProject.neighborhood}, Seattle`,
+                    activeProject.material,
+                    activeProject.size,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
                 <h3 className="mt-1 font-heading text-lg font-bold text-white">
                   {activeProject.title}

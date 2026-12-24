@@ -229,7 +229,9 @@ export function buildProjectsCollectionSchema(projects: readonly ProjectItem[]) 
           image: `${siteConfig.siteUrl}/images/projects/${project.imageFilename}`,
           locationCreated: {
             "@type": "Place",
-            name: `${project.neighborhood}, Seattle, WA`,
+            name: project.neighborhood.includes("Seattle")
+              ? project.neighborhood
+              : `${project.neighborhood}, Seattle, WA`,
           },
           creator: {
             "@id": `${siteConfig.siteUrl}/#business`,

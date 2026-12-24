@@ -30,10 +30,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "ballard-composite-build",
     title: "Elevated Composite Deck & Black Aluminum Railing",
-    neighborhood: "Ballard",
+    neighborhood: "Seattle, WA",
     category: "Composite",
     material: "Capped Composite + Breaker Board + Aluminum Railing",
-    size: "360 sq ft",
+    size: "",
     scope:
       "Elevated composite deck built with hidden fasteners, a clean contrasting breaker board down the center, and powder-coated black aluminum guardrails.",
     details: [
@@ -84,10 +84,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "queen-anne-resurface-stairs",
     title: "Composite Deck, Dual Stairs & Stained Cedar Railing",
-    neighborhood: "Queen Anne",
+    neighborhood: "Seattle, WA",
     category: "Composite",
     material: "Gray Composite Decking + Stained Wood Railing & Lattice",
-    size: "240 sq ft + Dual Stairs",
+    size: "",
     scope:
       "Backyard deck rebuild featuring low-maintenance gray composite boards and stair treads, dual access staircases, stained wood guardrails, and matching lattice skirting.",
     details: [
