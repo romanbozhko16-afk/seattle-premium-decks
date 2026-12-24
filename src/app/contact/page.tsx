@@ -50,8 +50,8 @@ export default function ContactPage() {
                 Free Estimate
               </h1>
               <p className="mt-2.5 text-base leading-relaxed text-ink-secondary">
-                Text yard photos for the fastest reply, or send your details to
-                schedule a free walkthrough with {siteConfig.ownerName}.
+                Text yard photos for the fastest quote, or book a free on-site
+                walkthrough with {siteConfig.ownerName}.
               </p>
             </div>
 

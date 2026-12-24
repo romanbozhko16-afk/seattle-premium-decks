@@ -22,24 +22,24 @@ export const metadata = buildPageMetadata({
 
 const STANDARDS = [
   {
-    title: "Waterproofed Ledger Boards",
+    title: "Flashed House Ledger",
     detail:
-      "Peel-and-stick membrane, metal Z-flashing tucked behind house siding, and code-compliant structural lags or bolts.",
+      "Waterproof membrane, metal Z-flashing behind siding, and solid structural bolts.",
   },
   {
-    title: "Butyl Joist Tape on Every Frame",
+    title: "Taped Framing",
     detail:
-      "Joists, beams, and stair stringers are taped to seal screw holes against Seattle rainwater.",
+      "Butyl tape on joists, beams, and stair stringers to keep rain out of screw holes.",
   },
   {
-    title: "Corrosion-Resistant Hardware",
+    title: "Rust-Resistant Hardware",
     detail:
-      "Hot-dip galvanized and stainless Simpson Strong-Tie connectors built for damp Pacific Northwest air.",
+      "Galvanized and stainless Simpson Strong-Tie connectors made for wet Seattle weather.",
   },
   {
-    title: "Clean Lines & Daily Cleanup",
+    title: "Clean Yard Every Day",
     detail:
-      "Tight mitered borders, plumb railing posts, and magnet sweeps every day so your yard stays safe.",
+      "Straight lines, solid railings, and daily magnet sweeps for nails and screws.",
   },
 ];
 
@@ -79,15 +79,13 @@ export default function AboutPage() {
               About {siteConfig.ownerName} &amp; {siteConfig.businessName}
             </h1>
             <p className="text-base leading-relaxed text-ink-secondary">
-              When you call or text {siteConfig.businessName}, you talk directly with{" "}
-              {siteConfig.ownerName}. The builder who inspects your yard and writes
-              your itemized estimate is the same person overseeing your footings,
-              flashing, and finished railings.
+              When you call or text {siteConfig.businessName}, you talk directly to{" "}
+              {siteConfig.ownerName}. The person who walks your yard and writes your
+              quote is the same builder who runs the job from footings to final railings.
             </p>
             <p className="text-base leading-relaxed text-ink-secondary">
-              We work strictly across Seattle, WA so scheduling stays predictable
-              and our knowledge of local soil, shade, rain drainage, and Seattle
-              SDCI deck permits stays sharp.
+              We build only in Seattle, WA, so scheduling stays simple and we know
+              local soil, rain drainage, and Seattle SDCI deck permits inside out.
             </p>
 
             <div className="grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
@@ -148,7 +146,7 @@ export default function AboutPage() {
       <section className="border-t border-line bg-surface-muted py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
-            How We Frame for Seattle Rain
+            How We Build for Seattle Rain
           </h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STANDARDS.map((item) => (

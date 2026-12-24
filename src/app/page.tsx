@@ -24,7 +24,7 @@ const SERVICES = [
   {
     href: "/services/custom-decks",
     title: "Custom Cedar Decks",
-    note: "Western Red Cedar with waterproofed framing.",
+    note: "Western Red Cedar built for wet winters.",
   },
   {
     href: "/services/composite-decking",
@@ -34,12 +34,12 @@ const SERVICES = [
   {
     href: "/services/deck-replacement",
     title: "Replacement & Resurfacing",
-    note: "Full rebuilds or new boards over solid framing.",
+    note: "Full rebuilds or new boards on solid framing.",
   },
   {
     href: "/services/deck-repair-railings",
     title: "Stairs, Railings & Lighting",
-    note: "Aluminum, stainless cable & 12V step lights.",
+    note: "Aluminum, cable, wood railings & step lights.",
   },
 ];
 
@@ -90,8 +90,8 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-md text-base leading-relaxed text-white/90 sm:text-lg">
-              Custom Western Red Cedar, Trex &amp; TimberTech decks, replacements,
-              and railings built for Pacific Northwest rain.
+              Custom cedar and composite decks, replacements, stairs, and
+              railings built for Seattle rain.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -114,7 +114,7 @@ export default function HomePage() {
             </div>
 
             <p className="text-xs font-medium text-white/80">
-              Free on-site estimates &middot; Written itemized scope &middot; Seattle SDCI permits
+              Free on-site estimates &middot; Written itemized quote &middot; Permits handled
             </p>
           </div>
         </div>
@@ -176,7 +176,7 @@ export default function HomePage() {
                   Free Estimate
                 </h2>
                 <p className="mt-1.5 text-sm text-ink-secondary">
-                  Call, text yard photos, or book a free walkthrough in Seattle.
+                  Call, text yard photos, or request a free on-site quote.
                 </p>
               </div>
 

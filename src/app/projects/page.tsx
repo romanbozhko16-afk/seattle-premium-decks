@@ -55,8 +55,8 @@ export default function ProjectsPage() {
           Seattle Deck Projects
         </h1>
         <p className="mt-2 max-w-xl text-base text-ink-secondary">
-          Composite builds, Western Red Cedar decks, and stair or railing upgrades
-          across Seattle. Click any photo to inspect details.
+          Recent cedar, composite, stair, and railing work in Seattle. Click any
+          photo to zoom in.
         </p>
       </section>
 
