@@ -25,6 +25,20 @@ const nextConfig: NextConfig = {
             },
           ],
         },
+        async redirects() {
+          return [
+            { source: "/custom-decks", destination: "/services/custom-decks", permanent: true },
+            { source: "/composite-decking", destination: "/services/composite-decking", permanent: true },
+            { source: "/deck-replacement", destination: "/services/deck-replacement", permanent: true },
+            { source: "/deck-materials", destination: "/services/composite-decking", permanent: true },
+            { source: "/deck-planning-guide", destination: "/", permanent: true },
+            { source: "/service-areas", destination: "/", permanent: true },
+            { source: "/deck-builder-bellevue", destination: "/", permanent: true },
+            { source: "/deck-builder-shoreline", destination: "/", permanent: true },
+            { source: "/deck-builder-gig-harbor", destination: "/", permanent: true },
+            { source: "/privacy", destination: "/", permanent: true },
+          ];
+        },
         async headers() {
           return [
             {

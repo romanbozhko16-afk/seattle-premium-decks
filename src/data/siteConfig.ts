@@ -35,7 +35,7 @@ export const siteConfig = {
   businessName: "Seattle Premium Decks",
   ownerName: "Konstantin",
   tagline: "Custom Wood & Composite Deck Builder in Seattle, WA",
-  siteUrl: "https://seattlepremiumdecks.com",
+  siteUrl: "https://www.seattlepremiumdecks.com",
   serviceAreaLabel: "Serving Seattle, WA",
   basedInLabel: "Based in Seattle, WA",
   city: "Seattle",

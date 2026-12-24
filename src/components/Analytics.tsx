@@ -6,7 +6,7 @@ import { contactConfig } from "@/data/contactConfig";
 import { trackEvent } from "@/lib/analytics";
 
 export function Analytics() {
-  const { gaMeasurementId, googleAdsId } = contactConfig.analytics;
+  const { gtmId, gaMeasurementId, googleAdsId } = contactConfig.analytics;
   const primaryTagId = gaMeasurementId || googleAdsId;
 
   useEffect(() => {
@@ -31,26 +31,37 @@ export function Analytics() {
     return () => document.removeEventListener("click", handleDocumentClick);
   }, []);
 
-  if (!primaryTagId) {
-    return null;
-  }
-
   return (
     <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${primaryTagId}`}
-        strategy="afterInteractive"
-      />
-      <Script id="spd-gtag-init" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('js', new Date());
-          ${gaMeasurementId ? `gtag('config', '${gaMeasurementId}');` : ""}
-          ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ""}
-        `}
-      </Script>
+      {gtmId && (
+        <Script id="spd-gtm-init" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${gtmId}');
+          `}
+        </Script>
+      )}
+      {primaryTagId && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${primaryTagId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="spd-gtag-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('js', new Date());
+              ${gaMeasurementId ? `gtag('config', '${gaMeasurementId}');` : ""}
+              ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ""}
+            `}
+          </Script>
+        </>
+      )}
     </>
   );
 }

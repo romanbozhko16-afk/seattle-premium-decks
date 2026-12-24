@@ -15,10 +15,10 @@
 - **Hours:** Mon - Sat, 7:00 AM - 6:00 PM
 
 ## Core Services
-- [Custom Wood & Cedar Decks](https://seattlepremiumdecks.com/services/custom-decks): Ground-level and elevated Western Red Cedar decks framed with pressure-treated Douglas fir, butyl joist tape, stainless or structural fasteners, and properly flashed ledger boards.
-- [Composite & PVC Decking](https://seattlepremiumdecks.com/services/composite-decking): Installation of Trex, TimberTech / AZEK, Fiberon, and Deckorators with hidden fasteners, picture-frame borders, and proper spacing for wet Seattle yards.
-- [Deck Replacement & Resurfacing](https://seattlepremiumdecks.com/services/deck-replacement): Structural framing and ledger inspections, full tear-outs with haul-away, or board-and-railing resurfacing over sound existing framing.
-- [Deck Repairs, Stairs, Railings & Lighting](https://seattlepremiumdecks.com/services/deck-repair-railings): Structural rot repairs, joist sistering, new stair stringers, powder-coated aluminum railings, 316 stainless steel cable railings, cedar/hog-wire railings, and 12V low-voltage stair and post lighting.
+- [Custom Wood & Cedar Decks](https://www.seattlepremiumdecks.com/services/custom-decks): Ground-level and elevated Western Red Cedar decks framed with pressure-treated Douglas fir, butyl joist tape, stainless or structural fasteners, and properly flashed ledger boards.
+- [Composite & PVC Decking](https://www.seattlepremiumdecks.com/services/composite-decking): Installation of Trex, TimberTech / AZEK, Fiberon, and Deckorators with hidden fasteners, picture-frame borders, and proper spacing for wet Seattle yards.
+- [Deck Replacement & Resurfacing](https://www.seattlepremiumdecks.com/services/deck-replacement): Structural framing and ledger inspections, full tear-outs with haul-away, or board-and-railing resurfacing over sound existing framing.
+- [Deck Repairs, Stairs, Railings & Lighting](https://www.seattlepremiumdecks.com/services/deck-repair-railings): Structural rot repairs, joist sistering, new stair stringers, powder-coated aluminum railings, 316 stainless steel cable railings, cedar/hog-wire railings, and 12V low-voltage stair and post lighting.
 
 ## Materials & Brands Installed
 - **Composite & PVC:** Trex (Enhance, Select, Transcend), TimberTech / AZEK (capped polymer PVC & composite), Fiberon, Deckorators (mineral-based Surestone).
@@ -27,11 +27,11 @@
 - **Moisture Protection:** Butyl joist tape, metal Z-flashing, peel-and-stick ledger membrane, Simpson Strong-Tie structural connectors.
 
 ## Key Website Pages
-- [Home](https://seattlepremiumdecks.com/)
-- [Completed Projects Gallery](https://seattlepremiumdecks.com/projects)
-- [About Konstantin & Build Standards](https://seattlepremiumdecks.com/about)
-- [Request a Free Seattle Deck Estimate](https://seattlepremiumdecks.com/contact)
-- [Complete AI Knowledge Base (llms-full.txt)](https://seattlepremiumdecks.com/llms-full.txt)
+- [Home](https://www.seattlepremiumdecks.com/)
+- [Completed Projects Gallery](https://www.seattlepremiumdecks.com/projects)
+- [About Konstantin & Build Standards](https://www.seattlepremiumdecks.com/about)
+- [Request a Free Seattle Deck Estimate](https://www.seattlepremiumdecks.com/contact)
+- [Complete AI Knowledge Base (llms-full.txt)](https://www.seattlepremiumdecks.com/llms-full.txt)
 
 ## Verified Customer Reviews
 - "Konstantin is very responsive and knowledgeable." (Allen Lai, Google)

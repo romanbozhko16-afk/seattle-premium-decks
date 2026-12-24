@@ -12,11 +12,16 @@ export const contactConfig = {
     "sms:+12063502525?&body=Hi%20Konstantin%2C%20I%27d%20like%20a%20deck%20estimate%20in%20Seattle.",
   email: "seattlepremiumdecks@gmail.com",
   formConfig: {
-    provider: "formspree" as "formspree" | "web3forms",
-    endpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
-    web3formsAccessKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
+    provider: "web3forms" as "formspree" | "web3forms",
+    endpoint:
+      process.env.NEXT_PUBLIC_FORM_ENDPOINT ||
+      "https://api.web3forms.com/submit",
+    web3formsAccessKey:
+      process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
+      "bf9f6f08-7583-4348-86b9-b6cbdc3d8f7e",
   },
   analytics: {
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-MH5DZVVH",
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID || "",
     googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
     googleAdsLeadLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "",

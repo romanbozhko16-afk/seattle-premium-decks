@@ -120,6 +120,7 @@ export function EstimateForm({
         contactConfig.formConfig.web3formsAccessKey
       ) {
         formData.append("access_key", contactConfig.formConfig.web3formsAccessKey);
+        formData.append("from_name", "Seattle Premium Decks website");
       }
       formData.append("subject", `Free Estimate: ${values.address.trim()}`);
       formData.append("name", values.name.trim());
