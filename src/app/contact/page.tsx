@@ -7,13 +7,13 @@ import { EstimateForm } from "@/components/EstimateForm";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
-  title: "Free Deck Estimate in Seattle, WA | Contact",
+  title: "Free Deck Estimate in Seattle",
   description:
-    "Request a free on-site deck estimate in Seattle, WA. Call or text (206) 350-2525, attach backyard photos, and receive a written, itemized scope from WA Lic #SEATTPD749L2.",
+    "Request a free on-site deck estimate in Seattle, WA. Call or text (206) 350-2525, send yard photos, and get a written itemized quote. WA #SEATTPD749L2.",
   path: "/contact",
-  ogTitle: "Contact Seattle Premium Decks | Free Seattle Deck Estimate",
+  ogTitle: "Free Deck Estimate in Seattle | Seattle Premium Decks",
   ogDescription:
-    "Call or text (206) 350-2525 or send project details online for a free on-site deck estimate anywhere in Seattle, WA.",
+    "Call or text (206) 350-2525 or send project details online for a free on-site deck estimate in Seattle, WA.",
 });
 
 export default function ContactPage() {

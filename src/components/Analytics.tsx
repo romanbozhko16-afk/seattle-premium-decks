@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
-import { siteConfig } from "@/data/siteConfig";
+import { contactConfig } from "@/data/contactConfig";
 import { trackEvent } from "@/lib/analytics";
 
 export function Analytics() {
-  const { gaMeasurementId, googleAdsId } = siteConfig.analytics;
+  const { gaMeasurementId, googleAdsId } = contactConfig.analytics;
   const primaryTagId = gaMeasurementId || googleAdsId;
 
   useEffect(() => {

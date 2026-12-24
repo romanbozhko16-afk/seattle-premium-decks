@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { siteConfig } from "@/data/siteConfig";
+import { contactConfig } from "@/data/contactConfig";
 import { trackLeadConversion } from "@/lib/analytics";
 import {
   CameraIcon,
@@ -103,7 +103,7 @@ export function EstimateForm({
       return;
     }
 
-    const endpoint = siteConfig.formConfig.endpoint;
+    const endpoint = contactConfig.formConfig.endpoint;
 
     if (!endpoint) {
       trackLeadConversion(values.projectType);
@@ -116,10 +116,10 @@ export function EstimateForm({
     try {
       const formData = new FormData();
       if (
-        siteConfig.formConfig.provider === "web3forms" &&
-        siteConfig.formConfig.web3formsAccessKey
+        contactConfig.formConfig.provider === "web3forms" &&
+        contactConfig.formConfig.web3formsAccessKey
       ) {
-        formData.append("access_key", siteConfig.formConfig.web3formsAccessKey);
+        formData.append("access_key", contactConfig.formConfig.web3formsAccessKey);
       }
       formData.append("subject", `Free Estimate: ${values.address.trim()}`);
       formData.append("name", values.name.trim());
@@ -149,7 +149,7 @@ export function EstimateForm({
     } catch {
       setStatus("error");
       setServerError(
-        `Could not send right now. Please call or text ${siteConfig.phoneDisplay}.`
+        `Could not send right now. Please call or text ${contactConfig.phoneDisplay}.`
       );
     }
   }
@@ -157,7 +157,7 @@ export function EstimateForm({
   if (status === "submitted") {
     const summaryText = buildSummaryMessage();
     const smsDirectHref = `sms:+12063502525?&body=${encodeURIComponent(summaryText)}`;
-    const mailtoDirectHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
+    const mailtoDirectHref = `mailto:${contactConfig.email}?subject=${encodeURIComponent(
       `Free Estimate Request - ${values.address.trim()}`
     )}&body=${encodeURIComponent(summaryText)}`;
 
@@ -177,8 +177,8 @@ export function EstimateForm({
             </h3>
             <p className="text-sm text-ink-secondary">
               {submitMode === "endpoint"
-                ? `${siteConfig.ownerName} will reach out to ${values.phone.trim()} shortly.`
-                : `Send your summary directly to ${siteConfig.ownerName} by text or email for the fastest reply.`}
+                ? `${contactConfig.ownerName} will reach out to ${values.phone.trim()} shortly.`
+                : `Send your summary directly to ${contactConfig.ownerName} by text or email for the fastest reply.`}
             </p>
             <div className="flex flex-wrap gap-2.5">
               <a

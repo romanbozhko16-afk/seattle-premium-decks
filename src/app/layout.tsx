@@ -32,22 +32,26 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Seattle Deck Builder | Custom Decks, Composite & Replacement | Seattle Premium Decks",
+    default: "Seattle Deck Builder | Custom Decks | Seattle Premium Decks",
     template: "%s | Seattle Premium Decks",
   },
   description:
-    "Licensed, bonded, and insured Seattle deck builder (WA #SEATTPD749L2). Custom Western Red Cedar decks, Trex & TimberTech composite decking, deck replacement, resurfacing, stairs, and railings. 5.0-star rated. Call (206) 350-2525.",
+    "Licensed Seattle deck builder (WA #SEATTPD749L2). Custom Western Red Cedar, Trex & TimberTech decks, stairs & railings. Call (206) 350-2525.",
+  category: "Home Improvement",
   alternates: {
     canonical: "/",
+    types: {
+      "text/plain": `${siteConfig.siteUrl}/llms.txt`,
+    },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.siteUrl,
     siteName: siteConfig.businessName,
-    title: "Seattle Premium Decks | Custom Wood & Composite Deck Builder in Seattle, WA",
+    title: "Seattle Deck Builder | Custom & Composite Decks | Seattle Premium Decks",
     description:
-      "5.0-star licensed Seattle deck builder (#SEATTPD749L2). Custom cedar decks, Trex & TimberTech composite decking, deck replacement, and railings. Call or text (206) 350-2525.",
+      "5.0-star licensed Seattle deck builder (#SEATTPD749L2). Custom cedar, Trex & TimberTech decks, replacements, stairs, and railings. Call (206) 350-2525.",
     images: [
       {
         url: "/images/projects/hero-seattle-deck.jpg",
@@ -59,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Seattle Premium Decks | Custom & Composite Deck Builder in Seattle, WA",
+    title: "Seattle Deck Builder | Seattle Premium Decks",
     description:
       "5.0-star licensed Seattle deck builder (#SEATTPD749L2). Call or text (206) 350-2525 for a free on-site estimate.",
     images: ["/images/projects/hero-seattle-deck.jpg"],

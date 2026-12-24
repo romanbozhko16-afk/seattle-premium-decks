@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/data/siteConfig";
+import { contactConfig } from "@/data/contactConfig";
 import {
   BrandMark,
   CloseIcon,
@@ -26,12 +26,12 @@ export function Header() {
         >
           <BrandMark className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
           <span className="truncate font-heading text-[16px] font-bold tracking-tight text-ink sm:text-[17.5px]">
-            {siteConfig.businessName}
+            {contactConfig.businessName}
           </span>
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
-          {siteConfig.navigation.map((item) => {
+          {contactConfig.navigation.map((item) => {
             const isActive =
               item.href !== "/#services" &&
               (pathname === item.href || pathname.startsWith(`${item.href}/`));
@@ -51,12 +51,12 @@ export function Header() {
 
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href={siteConfig.phoneHref}
+            href={contactConfig.phoneHref}
             data-cta="call-header"
             className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:border-cedar-600/50 hover:text-cedar-600"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-cedar-600" />
-            <span>{siteConfig.phoneDisplay}</span>
+            <span>{contactConfig.phoneDisplay}</span>
           </a>
           <Link
             href="/contact"
@@ -69,9 +69,9 @@ export function Header() {
 
         <div className="flex items-center gap-2 md:hidden">
           <a
-            href={siteConfig.phoneHref}
+            href={contactConfig.phoneHref}
             data-cta="call-mobile-header"
-            aria-label={`Call ${siteConfig.phoneDisplay}`}
+            aria-label={`Call ${contactConfig.phoneDisplay}`}
             className="cta-heartbeat inline-flex h-9 items-center gap-1.5 rounded-md bg-cedar-600 px-3 text-xs font-semibold text-white"
           >
             <PhoneIcon className="h-3.5 w-3.5" />
@@ -100,7 +100,7 @@ export function Header() {
           className="border-t border-line bg-white px-4 pb-5 pt-3 shadow-lg md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
-            {siteConfig.services.map((service) => (
+            {contactConfig.serviceLinks.map((service) => (
               <Link
                 key={service.slug}
                 href={service.href}
@@ -135,15 +135,16 @@ export function Header() {
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <a
-              href={siteConfig.phoneHref}
+              href={contactConfig.phoneHref}
               data-cta="call-mobile-drawer"
               className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-slate-950 px-3 text-[13px] font-semibold text-white"
             >
               <PhoneIcon className="h-3.5 w-3.5 text-cedar-400" />
-              <span>{siteConfig.phoneDisplay}</span>
+              <span>{contactConfig.phoneDisplay}</span>
             </a>
             <a
-              href={siteConfig.smsHref}
+              href={contactConfig.smsHref}
+              data-cta="sms-mobile-drawer"
               className="cta-heartbeat inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-cedar-600 px-3 text-[13px] font-semibold text-white"
             >
               <MessageIcon className="h-3.5 w-3.5" />

@@ -21,9 +21,9 @@ export const servicePages: Record<string, ServicePageDetail> = {
   "custom-decks": {
     slug: "custom-decks",
     href: "/services/custom-decks",
-    metaTitle: "Custom Wood & Cedar Deck Builder in Seattle, WA",
+    metaTitle: "Custom Cedar Decks in Seattle",
     metaDescription:
-      "Custom Western Red Cedar decks built in Seattle, WA by licensed contractor Seattle Premium Decks (#SEATTPD749L2). Waterproofed framing and free on-site estimates.",
+      "Custom Western Red Cedar decks built in Seattle, WA by licensed contractor #SEATTPD749L2. Waterproofed framing, stairs & railings. Call (206) 350-2525.",
     h1: "Custom Wood & Cedar Decks in Seattle",
     subtitle:
       "Western Red Cedar decks framed properly so they last through Seattle rain.",
@@ -91,9 +91,9 @@ export const servicePages: Record<string, ServicePageDetail> = {
   "composite-decking": {
     slug: "composite-decking",
     href: "/services/composite-decking",
-    metaTitle: "Composite Deck Builder Seattle | Trex, TimberTech & Fiberon",
+    metaTitle: "Composite Deck Builder Seattle",
     metaDescription:
-      "Licensed Seattle composite deck builder installing Trex, TimberTech / AZEK, Fiberon, and Deckorators. Hidden fasteners, joist tape, and free estimates. Call (206) 350-2525.",
+      "Licensed Seattle composite deck builder for Trex, TimberTech / AZEK, Fiberon & Deckorators. Hidden fasteners, taped framing, free quotes: (206) 350-2525.",
     h1: "Composite & PVC Decking in Seattle",
     subtitle:
       "Trex, TimberTech / AZEK, Fiberon, and Deckorators decks that never need staining.",
@@ -161,9 +161,9 @@ export const servicePages: Record<string, ServicePageDetail> = {
   "deck-replacement": {
     slug: "deck-replacement",
     href: "/services/deck-replacement",
-    metaTitle: "Deck Replacement & Resurfacing in Seattle, WA",
+    metaTitle: "Seattle Deck Replacement",
     metaDescription:
-      "Full deck tear-downs, rebuilds, and deck resurfacing in Seattle, WA. Honest framing checks, clean haul-away, and written estimates. WA Lic #SEATTPD749L2.",
+      "Full deck replacement and resurfacing in Seattle, WA. Honest framing checks, clean demo, haul-away & written quotes. WA #SEATTPD749L2. (206) 350-2525.",
     h1: "Deck Replacement & Resurfacing in Seattle",
     subtitle:
       "We check your frame first: resurface if it is solid, or tear out and rebuild if rot has set in.",
@@ -231,9 +231,9 @@ export const servicePages: Record<string, ServicePageDetail> = {
   "deck-repair-railings": {
     slug: "deck-repair-railings",
     href: "/services/deck-repair-railings",
-    metaTitle: "Deck Repair, Stairs, Railings & Lighting in Seattle, WA",
+    metaTitle: "Deck Repairs, Stairs & Railings",
     metaDescription:
-      "Deck repairs, stair rebuilds, aluminum & cable railings, and 12V step lighting in Seattle, WA. Licensed contractor #SEATTPD749L2. Call (206) 350-2525.",
+      "Deck repairs, stair rebuilds, aluminum & stainless cable railings, and 12V step lights in Seattle, WA. Licensed contractor #SEATTPD749L2. (206) 350-2525.",
     h1: "Deck Repairs, Stairs, Railings & Lighting in Seattle",
     subtitle:
       "Safe stairs, rot repairs, aluminum or cable railings, and low-voltage step lights.",

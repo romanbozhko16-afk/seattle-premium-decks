@@ -153,6 +153,32 @@ export function buildWebSiteSchema() {
   };
 }
 
+export function buildHomePageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteConfig.siteUrl}/#webpage`,
+    url: siteConfig.siteUrl,
+    name: "Seattle Deck Builder | Custom Decks | Seattle Premium Decks",
+    isPartOf: {
+      "@id": `${siteConfig.siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${siteConfig.siteUrl}/#business`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteConfig.siteUrl}/images/projects/hero-seattle-deck.jpg`,
+      width: 1344,
+      height: 756,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#services", "#faq"],
+    },
+  };
+}
+
 export function buildFaqSchema(faqs: readonly FaqItem[]) {
   return {
     "@context": "https://schema.org",

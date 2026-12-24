@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { HERO_IMAGE } from "@/data/projects";
@@ -7,7 +6,7 @@ import {
   getProjectsWithAvailability,
   hasProjectImage,
 } from "@/lib/media";
-import { buildFaqSchema } from "@/lib/schema";
+import { buildFaqSchema, buildHomePageSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectLightboxGrid } from "@/components/ProjectLightboxGrid";
 import { EstimateForm } from "@/components/EstimateForm";
@@ -46,25 +45,39 @@ const SERVICES = [
 export default function HomePage() {
   const heroExists = hasProjectImage(HERO_IMAGE.filename);
   const heroSrc = getProjectImageSrc(HERO_IMAGE.filename);
+  const heroMobileSrc = getProjectImageSrc("hero-seattle-deck-mobile.webp");
   const featuredProjects = getProjectsWithAvailability()
     .filter((project) => project.featured)
     .slice(0, 6);
 
   return (
     <>
+      <JsonLd data={buildHomePageSchema()} />
       <JsonLd data={buildFaqSchema(siteConfig.faqs)} />
+      {heroExists && (
+        <link
+          rel="preload"
+          as="image"
+          imageSrcSet={`${heroMobileSrc} 768w, ${heroSrc} 1344w`}
+          imageSizes="100vw"
+          fetchPriority="high"
+        />
+      )}
 
       {/* 1. FULL-BLEED PHOTO HERO */}
       <section className="relative overflow-hidden bg-slate-950 text-white">
         {heroExists && (
-          <Image
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
             src={heroSrc}
-            alt={HERO_IMAGE.alt}
-            fill
-            priority
-            fetchPriority="high"
+            srcSet={`${heroMobileSrc} 768w, ${heroSrc} 1344w`}
             sizes="100vw"
-            className="object-cover object-[62%_center] sm:object-center"
+            alt={HERO_IMAGE.alt}
+            width={1344}
+            height={756}
+            fetchPriority="high"
+            decoding="sync"
+            className="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-center"
           />
         )}
         <div

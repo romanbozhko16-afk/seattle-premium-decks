@@ -11,15 +11,15 @@ import { ProjectsGallery } from "@/components/ProjectsGallery";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
-  title: "Seattle Deck Projects Gallery | Composite, Cedar & Railings",
+  title: "Seattle Deck Projects Gallery",
   description:
-    "Browse completed Seattle deck projects by Seattle Premium Decks: composite decks, Western Red Cedar builds, resurfacing, stairs, and aluminum or cable railings.",
+    "Completed cedar and composite decks, stairs, and aluminum or cable railings built in Seattle, WA by Seattle Premium Decks. Call (206) 350-2525.",
   path: "/projects",
   ogTitle: "Seattle Deck Projects Gallery | Seattle Premium Decks",
   ogDescription:
-    "Composite builds, Western Red Cedar decks, resurfacing, and railing upgrades across Ballard, West Seattle, Wallingford, Queen Anne, and Ravenna.",
+    "Completed cedar and composite decks, stairs, and aluminum or cable railings built in Seattle, WA.",
   imageFilename: "project-1-composite-ballard.jpg",
-  imageAlt: "Elevated composite deck with black aluminum railings in Ballard, Seattle",
+  imageAlt: "Elevated composite deck with black aluminum railings in Seattle",
 });
 
 export default function ProjectsPage() {

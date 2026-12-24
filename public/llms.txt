@@ -31,6 +31,7 @@
 - [Completed Projects Gallery](https://seattlepremiumdecks.com/projects)
 - [About Konstantin & Build Standards](https://seattlepremiumdecks.com/about)
 - [Request a Free Seattle Deck Estimate](https://seattlepremiumdecks.com/contact)
+- [Complete AI Knowledge Base (llms-full.txt)](https://seattlepremiumdecks.com/llms-full.txt)
 
 ## Verified Customer Reviews
 - "Konstantin is very responsive and knowledgeable." (Allen Lai, Google)

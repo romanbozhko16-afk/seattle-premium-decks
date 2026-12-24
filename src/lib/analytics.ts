@@ -1,4 +1,4 @@
-import { siteConfig } from "@/data/siteConfig";
+import { contactConfig } from "@/data/contactConfig";
 
 declare global {
   interface Window {
@@ -28,7 +28,7 @@ export function trackLeadConversion(projectType: string) {
     value: 1,
   });
 
-  const { googleAdsId, googleAdsLeadLabel } = siteConfig.analytics;
+  const { googleAdsId, googleAdsLeadLabel } = contactConfig.analytics;
   if (
     typeof window !== "undefined" &&
     typeof window.gtag === "function" &&

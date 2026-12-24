@@ -9,13 +9,13 @@ import { ProjectPhotoSlot } from "@/components/ProjectPhotoSlot";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
 
 export const metadata = buildPageMetadata({
-  title: "About Konstantin & Build Standards | WA Lic #SEATTPD749L2",
+  title: "About Us | WA Lic #SEATTPD749L2",
   description:
-    "Meet Konstantin and Seattle Premium Decks. Licensed, bonded, and insured Seattle deck builder (#SEATTPD749L2) rated 5.0 stars on Google and Thumbtack.",
+    "Meet Konstantin at Seattle Premium Decks. Licensed, bonded & insured Seattle builder (#SEATTPD749L2), 5.0 on Google & Thumbtack. (206) 350-2525.",
   path: "/about",
   ogTitle: "About Seattle Premium Decks | Local Seattle Deck Builder",
   ogDescription:
-    "Locally owned Seattle deck contractor focused on solid framing, moisture protection, and honest written estimates. WA License #SEATTPD749L2.",
+    "Locally owned Seattle deck contractor focused on solid framing, rain protection, and clear written quotes. WA License #SEATTPD749L2.",
   imageFilename: ABOUT_IMAGE.filename,
   imageAlt: ABOUT_IMAGE.alt,
 });

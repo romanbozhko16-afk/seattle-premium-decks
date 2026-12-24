@@ -4,7 +4,7 @@ import { ABOUT_IMAGE, HERO_IMAGE, projectsData } from "@/data/projects";
 
 export const dynamic = "force-static";
 
-const LAST_MODIFIED = new Date("2026-12-22T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-24T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
