@@ -23,8 +23,9 @@ export const contactConfig = {
   analytics: {
     gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-MH5DZVVH",
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID || "",
-    googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "",
-    googleAdsLeadLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "",
+    googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18310115393",
+    googleAdsLeadLabel:
+      process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL || "zw-bCNabwPkcEMHg-JpE",
   },
   navigation: [
     { label: "Services", href: "/#services" },
