@@ -114,43 +114,67 @@ export function EstimateForm({
 
     setStatus("submitting");
     try {
-      const formData = new FormData();
-      if (
-        contactConfig.formConfig.provider === "web3forms" &&
-        contactConfig.formConfig.web3formsAccessKey
-      ) {
-        formData.append("access_key", contactConfig.formConfig.web3formsAccessKey);
-        formData.append("from_name", "Seattle Premium Decks website");
+      const isWeb3Forms = contactConfig.formConfig.provider === "web3forms";
+      let response: Response;
+
+      if (isWeb3Forms && files.length === 0) {
+        response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: contactConfig.formConfig.web3formsAccessKey,
+            from_name: "Seattle Premium Decks website",
+            subject: `Free Estimate: ${values.address.trim()}`,
+            name: values.name.trim(),
+            phone: values.phone.trim(),
+            address: values.address.trim(),
+            project_type: values.projectType,
+            message: values.details.trim() || "Estimate request from website",
+          }),
+        });
+      } else {
+        const formData = new FormData();
+        if (isWeb3Forms && contactConfig.formConfig.web3formsAccessKey) {
+          formData.append("access_key", contactConfig.formConfig.web3formsAccessKey);
+          formData.append("from_name", "Seattle Premium Decks website");
+        }
+        formData.append("subject", `Free Estimate: ${values.address.trim()}`);
+        formData.append("name", values.name.trim());
+        formData.append("phone", values.phone.trim());
+        formData.append("address", values.address.trim());
+        formData.append("project_type", values.projectType);
+        formData.append("message", values.details.trim() || "Estimate request from website");
+        files.forEach((file) => {
+          formData.append("attachment", file);
+        });
+
+        response = await fetch(endpoint, {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "application/json",
+          },
+        });
       }
-      formData.append("subject", `Free Estimate: ${values.address.trim()}`);
-      formData.append("name", values.name.trim());
-      formData.append("phone", values.phone.trim());
-      formData.append("address", values.address.trim());
-      formData.append("project_type", values.projectType);
-      formData.append("details", values.details.trim());
-      files.forEach((file) => {
-        formData.append("attachment", file);
-      });
 
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: formData,
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to submit your request right now.");
+      const result = await response.json().catch(() => null);
+      if (!response.ok || (result && result.success === false)) {
+        const apiMsg =
+          result && typeof result.message === "string" ? result.message : "";
+        throw new Error(apiMsg || "Unable to submit your request right now.");
       }
 
       trackLeadConversion(values.projectType);
       setSubmitMode("endpoint");
       setStatus("submitted");
-    } catch {
+    } catch (err) {
       setStatus("error");
+      const detail = err instanceof Error && err.message ? ` (${err.message})` : "";
       setServerError(
-        `Could not send right now. Please call or text ${contactConfig.phoneDisplay}.`
+        `Could not send right now${detail}. Please call or text ${contactConfig.phoneDisplay}.`
       );
     }
   }
