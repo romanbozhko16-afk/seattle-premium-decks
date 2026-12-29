@@ -16,6 +16,7 @@ interface EstimateFormProps {
 }
 
 const PROJECT_TYPES = [
+  "Custom / Other",
   "Custom Wood / Cedar Deck",
   "Composite / PVC Deck (Trex, TimberTech)",
   "Full Deck Replacement / Tear-Out",
