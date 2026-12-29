@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { contactConfig } from "@/data/contactConfig";
 import { trackLeadConversion } from "@/lib/analytics";
 import {
@@ -8,6 +8,27 @@ import {
   CheckCircleIcon,
   MessageIcon,
 } from "@/components/Icons";
+
+const WEB3FORMS_HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+
+declare global {
+  interface Window {
+    hcaptcha?: {
+      render: (
+        container: HTMLElement,
+        params: {
+          sitekey: string;
+          theme?: "light" | "dark";
+          size?: "normal" | "compact";
+          callback?: (token: string) => void;
+          "expired-callback"?: () => void;
+          "error-callback"?: () => void;
+        }
+      ) => string | number;
+      reset?: (widgetId?: string | number) => void;
+    };
+  }
+}
 
 interface EstimateFormProps {
   defaultProjectType?: string;
@@ -50,6 +71,62 @@ export function EstimateForm({
   const [status, setStatus] = useState<"idle" | "submitting" | "submitted" | "error">("idle");
   const [submitMode, setSubmitMode] = useState<"endpoint" | "direct">("endpoint");
   const [serverError, setServerError] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const captchaContainerRef = useRef<HTMLDivElement | null>(null);
+  const captchaWidgetIdRef = useRef<string | number | null>(null);
+  const isWeb3Forms = contactConfig.formConfig.provider === "web3forms";
+
+  useEffect(() => {
+    if (!isWeb3Forms) return;
+    let cancelled = false;
+
+    const mountWidget = () => {
+      if (
+        cancelled ||
+        !captchaContainerRef.current ||
+        captchaWidgetIdRef.current !== null ||
+        !window.hcaptcha
+      ) {
+        return;
+      }
+      captchaWidgetIdRef.current = window.hcaptcha.render(
+        captchaContainerRef.current,
+        {
+          sitekey: WEB3FORMS_HCAPTCHA_SITEKEY,
+          theme: "light",
+          size: "normal",
+          callback: (token: string) => {
+            setCaptchaToken(token);
+            setServerError("");
+          },
+          "expired-callback": () => setCaptchaToken(""),
+          "error-callback": () => setCaptchaToken(""),
+        }
+      );
+    };
+
+    if (window.hcaptcha) {
+      mountWidget();
+    } else {
+      const existing = document.querySelector<HTMLScriptElement>(
+        'script[src*="js.hcaptcha.com/1/api.js"]'
+      );
+      if (existing) {
+        existing.addEventListener("load", mountWidget);
+      } else {
+        const script = document.createElement("script");
+        script.src = "https://js.hcaptcha.com/1/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.addEventListener("load", mountWidget);
+        document.head.appendChild(script);
+      }
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isWeb3Forms]);
 
   function handleChange(
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -113,9 +190,13 @@ export function EstimateForm({
       return;
     }
 
+    if (isWeb3Forms && !captchaToken) {
+      setServerError("Please complete the quick verification check below.");
+      return;
+    }
+
     setStatus("submitting");
     try {
-      const isWeb3Forms = contactConfig.formConfig.provider === "web3forms";
       let response: Response;
 
       if (isWeb3Forms && files.length === 0) {
@@ -134,6 +215,7 @@ export function EstimateForm({
             address: values.address.trim(),
             project_type: values.projectType,
             message: values.details.trim() || "Estimate request from website",
+            "h-captcha-response": captchaToken,
           }),
         });
       } else {
@@ -141,6 +223,9 @@ export function EstimateForm({
         if (isWeb3Forms && contactConfig.formConfig.web3formsAccessKey) {
           formData.append("access_key", contactConfig.formConfig.web3formsAccessKey);
           formData.append("from_name", "Seattle Premium Decks website");
+          if (captchaToken) {
+            formData.append("h-captcha-response", captchaToken);
+          }
         }
         formData.append("subject", `Free Estimate: ${values.address.trim()}`);
         formData.append("name", values.name.trim());
@@ -173,6 +258,10 @@ export function EstimateForm({
       setStatus("submitted");
     } catch (err) {
       setStatus("error");
+      if (isWeb3Forms && window.hcaptcha?.reset && captchaWidgetIdRef.current !== null) {
+        window.hcaptcha.reset(captchaWidgetIdRef.current);
+        setCaptchaToken("");
+      }
       const detail = err instanceof Error && err.message ? ` (${err.message})` : "";
       setServerError(
         `Could not send right now${detail}. Please call or text ${contactConfig.phoneDisplay}.`
@@ -394,6 +483,12 @@ export function EstimateForm({
           className="sr-only"
         />
       </div>
+
+      {isWeb3Forms && (
+        <div className="pt-1">
+          <div ref={captchaContainerRef} />
+        </div>
+      )}
 
       {serverError && (
         <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-xs font-medium text-red-800">
