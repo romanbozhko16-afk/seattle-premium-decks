@@ -71,8 +71,8 @@ export const siteConfig = {
   },
 
   hours: {
-    display: "Mon - Sat: 7:00 AM - 6:00 PM",
-    schemaOpeningHours: ["Mo-Sa 07:00-18:00"],
+    display: "Mon - Fri: 8:00 AM - 8:00 PM",
+    schemaOpeningHours: ["Mo-Fr 08:00-20:00"],
   },
 
   ratings: {
